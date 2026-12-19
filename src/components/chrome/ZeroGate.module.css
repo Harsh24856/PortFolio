@@ -1,0 +1,98 @@
+.gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ring {
+  width: 300px;
+  height: 300px;
+  overflow: visible;
+  transition: transform 0.7s var(--ease-out), opacity 0.6s var(--ease);
+}
+.track {
+  fill: none;
+  stroke: rgba(245, 248, 255, 0.14);
+  stroke-width: 1.5;
+}
+.fill {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(143, 180, 255, 0.9));
+  transition: stroke-dashoffset 0.12s linear;
+}
+.head {
+  fill: #fff;
+  filter: drop-shadow(0 0 8px rgba(143, 180, 255, 1));
+}
+.label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--lum);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+.enter {
+  position: absolute;
+  bottom: clamp(32px, 9vh, 80px);
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.enter:hover,
+.enter:focus-visible {
+  color: var(--white);
+  border-color: var(--white);
+}
+/* a full loop: the ring flares out and a burst of light fills the frame */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, rgba(190, 210, 255, 0.9) 30%, rgba(59, 102, 255, 0.35) 60%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+.gate[data-done] .burst {
+  animation: burst 0.9s var(--ease-out) forwards;
+}
+.gate[data-done] .ring {
+  transform: scale(1.35);
+  opacity: 0;
+}
+.gate[data-done] .label,
+.gate[data-done] .enter {
+  opacity: 0;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(60);
+  }
+}

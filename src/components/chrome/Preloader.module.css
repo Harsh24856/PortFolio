@@ -8,6 +8,11 @@
 }
 .inner {
   width: min(440px, 80vw);
+  transition: opacity 0.5s var(--ease);
+}
+/* the gate takes the frame; the build log steps back */
+.inner[data-gate] {
+  opacity: 0;
 }
 .mark {
   display: flex;

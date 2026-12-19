@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { emit, on } from "@/lib/bus"
 import { introPlayed, runIntro } from "@/lib/intro"
 import { LiveMark } from "./LiveMark"
+import { ZeroGate, gateSeen } from "./ZeroGate"
 import s from "./Preloader.module.css"
 
 /* The build log. The engine reports each build step as it runs; the
@@ -20,6 +21,9 @@ export function Preloader() {
   const done = useRef(false)
   /* the liquid mark is let go once the overlay has lifted */
   const [lifted, setLifted] = useState(false)
+  /* the draw-a-zero gate, shown once the scene is ready */
+  const [gate, setGate] = useState(false)
+  const gating = useRef(false)
 
   useEffect(() => {
     const finish = () => {
@@ -32,10 +36,24 @@ export function Preloader() {
       setP((v) => Math.max(v, p))
       setLog((l) => (l[l.length - 1] === step ? l : [...l.slice(-4), step]))
     })
-    const offR = on("scene:ready", () => setTimeout(finish, 240))
-    const offF = on("scene:fail", finish)
+    const wantGate = () =>
+      !introPlayed() &&
+      !gateSeen() &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !new URLSearchParams(location.search).has("shot")
+    /* ready, failed or simply slow: whichever comes first opens the way in */
+    const open = () => {
+      if (done.current || gating.current) return
+      if (wantGate()) {
+        gating.current = true
+        setP(1)
+        setGate(true)
+      } else finish()
+    }
+    const offR = on("scene:ready", () => setTimeout(open, 240))
+    const offF = on("scene:fail", open)
     /* phones get the shorter wait: the copy matters more than the reveal */
-    const cap = setTimeout(finish, window.innerWidth < 860 ? CAP_MS_SMALL : CAP_MS)
+    const cap = setTimeout(open, window.innerWidth < 860 ? CAP_MS_SMALL : CAP_MS)
     /* nothing to wait for: the intro already played this visit, or the
        scene has already reported it is not coming (that event can fire
        before this effect subscribes) */
@@ -49,10 +67,15 @@ export function Preloader() {
   }, [])
 
   const pct = Math.round(p * 100)
+  const enter = () => {
+    if (done.current) return
+    done.current = true
+    void runIntro(root.current, () => emit("scene:intro", {})).then(() => setTimeout(() => setLifted(true), 2200))
+  }
 
   return (
     <div id="pre" ref={root} className={s.pre} role="status" aria-live="polite" aria-label="Loading the scene">
-      <div className={s.inner}>
+      <div className={s.inner} data-gate={gate ? "" : undefined}>
         <div className={s.mark}>{!lifted && <LiveMark size={96} live />}</div>
         <div className={s.head}>
           <span className={s.name}>Harsh Sehra</span>
@@ -72,6 +95,7 @@ export function Preloader() {
           ))}
         </ol>
       </div>
+      {gate && !lifted && <ZeroGate onEnter={enter} />}
       <div className={s.scan} data-scan aria-hidden="true" />
     </div>
   )
