@@ -72,6 +72,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
+/* the body's clip does not reach the viewport on its own: tilted bands
+   would still scroll the page sideways */
+html {
+  overflow-x: clip;
+}
 /* matte: a fine, still grain over everything, so the black reads as a
    surface rather than an absence */
 body::after {

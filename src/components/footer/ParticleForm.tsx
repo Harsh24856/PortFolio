@@ -145,7 +145,9 @@ function Cloud({ shape }: { shape: () => Shape }) {
   const pts = useRef<THREE.Points>(null)
   const { geo, mat } = useMemo(() => makeCloud(), [])
 
-  useFrame(({ clock, pointer }, dt) => {
+  useFrame(({ clock, pointer, viewport }, dt) => {
+    /* fill the stage, but stay inside a narrow (portrait) one */
+    group.current?.scale.setScalar(Math.min(1, viewport.width / 4.4))
     const want = shape()
     let to = targets.get(want)
     if (!to) {
@@ -188,7 +190,7 @@ function Cloud({ shape }: { shape: () => Shape }) {
 export default function ParticleForm({ shape }: { shape: () => Shape }) {
   return (
     <Canvas
-      camera={{ position: [0, 0, 7.5], fov: 40 }}
+      camera={{ position: [0, 0, 6.2], fov: 40 }}
       dpr={[1, 1.75]}
       gl={{ alpha: true, antialias: false }}
     >

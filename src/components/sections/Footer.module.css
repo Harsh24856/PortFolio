@@ -5,9 +5,18 @@
   padding: min(76vh, 680px) var(--pad) clamp(26px, 4vh, 40px) calc(var(--pad) + var(--rail-w));
 }
 .foot:not(.compact) {
+  /* the home footer is one full screen: the cloud fills it, the name runs
+     edge to edge across the foot of it, and everything else is one quiet
+     line underneath */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--nav-h);
+  overflow: hidden;
   background:
-    radial-gradient(55% 45% at 50% 34%, rgba(59, 102, 255, 0.2), transparent 70%),
-    linear-gradient(180deg, transparent, var(--void) 18%);
+    radial-gradient(60% 50% at 50% 40%, rgba(59, 102, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, transparent, var(--void) 12%);
 }
 /* on pages without the board overhead there is nothing to make room for */
 .compact {
@@ -24,20 +33,11 @@
 .base {
   position: relative;
 }
-/* the point cloud fills the space above the links, right of centre */
+/* the point cloud fills the screen above the name, and runs behind it */
 .foot > :global(.footer-form) {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100%, 1100px);
-  height: min(76vh, 680px);
-  transform: translateX(-50%);
+  inset: 0 0 24% 0;
   cursor: crosshair;
-}
-@media (max-width: 860px) {
-  .foot > :global(.footer-form) {
-    width: 100%;
-  }
 }
 .grid {
   display: grid;
@@ -115,9 +115,11 @@
    page ends (see lib/motion) */
 .wordmark {
   position: relative;
-  margin: 0 0 clamp(18px, 3vh, 32px);
+  /* full bleed: out past the footer's padding to both edges of the screen */
+  margin: 0 calc(-1 * var(--pad)) clamp(14px, 2.4vh, 26px) calc(-1 * (var(--pad) + var(--rail-w)));
   overflow: hidden;
-  font-size: clamp(48px, 12.4vw, 260px);
+  text-align: center;
+  font-size: var(--fit, 14.4vw);
   font-weight: 500;
   font-variation-settings: "wdth" 125;
   letter-spacing: -0.045em;
@@ -132,4 +134,63 @@
   background: inherit;
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+/* home footer: the links and the base shrink to two thin lines under the name */
+.foot:not(.compact) .wordmark {
+  order: 1;
+}
+.foot:not(.compact) .grid {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-bottom: 10px;
+}
+.foot:not(.compact) .base {
+  order: 3;
+  padding-top: 10px;
+  font-size: 12px;
+}
+.foot:not(.compact) .base a {
+  min-height: 32px;
+}
+.foot:not(.compact) .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.foot:not(.compact) .brand p {
+  font-size: 13px;
+  max-width: 30ch;
+  line-height: 1.3;
+}
+.foot:not(.compact) .brand :global(svg) {
+  width: 22px;
+  height: 22px;
+}
+.foot:not(.compact) .grid > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.foot:not(.compact) .h {
+  margin: 0;
+  font-size: 11px;
+}
+.foot:not(.compact) .grid ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.foot:not(.compact) .grid li a {
+  min-height: 32px;
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .foot:not(.compact) .grid {
+    justify-content: flex-start;
+  }
 }

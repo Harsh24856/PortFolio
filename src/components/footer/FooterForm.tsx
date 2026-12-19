@@ -17,6 +17,24 @@ export function FooterForm() {
   const shape = useRef<Shape>("zero")
   const [live, setLive] = useState(false)
 
+  /* the name under the cloud is sized to run exactly edge to edge */
+  useEffect(() => {
+    const mark = box.current?.closest("footer")?.querySelector<HTMLElement>("[data-chars]")
+    if (!mark) return
+    const fit = () => {
+      mark.style.removeProperty("--fit")
+      const r = document.createRange()
+      r.selectNodeContents(mark)
+      const w = r.getBoundingClientRect().width
+      const px = parseFloat(getComputedStyle(mark).fontSize)
+      if (w > 0) mark.style.setProperty("--fit", `${(px * window.innerWidth * 0.97) / w}px`)
+    }
+    fit()
+    document.fonts.ready.then(fit)
+    window.addEventListener("resize", fit)
+    return () => window.removeEventListener("resize", fit)
+  }, [])
+
   useEffect(() => {
     const el = box.current
     const foot = el?.closest("footer")
