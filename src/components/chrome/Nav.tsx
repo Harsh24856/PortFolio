@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { chapters, profile } from "@/content/profile"
 import { useChapter } from "@/lib/chapter"
-import { Mark } from "./Mark"
+import { LiveMark } from "./LiveMark"
 import { MotionToggle } from "./MotionToggle"
 import s from "./Nav.module.css"
 
@@ -49,7 +49,7 @@ export function Nav({ home = true }: { home?: boolean }) {
   return (
     <header className={s.nav} data-stuck={stuck || undefined} data-open={open || undefined}>
       <Link className={s.brand} href={home ? "#top" : "/"} data-cursor aria-label={`${profile.name}, back to top`}>
-        <Mark size={28} />
+        <LiveMark size={28} />
         <b>{profile.name}</b>
         <span className="tag">SWE / AI</span>
       </Link>

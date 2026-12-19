@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { emit, on } from "@/lib/bus"
 import { introPlayed, runIntro } from "@/lib/intro"
+import { LiveMark } from "./LiveMark"
 import s from "./Preloader.module.css"
 
 /* The build log. The engine reports each build step as it runs; the
@@ -17,13 +18,15 @@ export function Preloader() {
   const [p, setP] = useState(0)
   const [log, setLog] = useState<string[]>([])
   const done = useRef(false)
+  /* the liquid mark is let go once the overlay has lifted */
+  const [lifted, setLifted] = useState(false)
 
   useEffect(() => {
     const finish = () => {
       if (done.current) return
       done.current = true
       setP(1)
-      void runIntro(root.current, () => emit("scene:intro", {}))
+      void runIntro(root.current, () => emit("scene:intro", {})).then(() => setTimeout(() => setLifted(true), 2200))
     }
     const offP = on("scene:progress", ({ p, step }) => {
       setP((v) => Math.max(v, p))
@@ -50,6 +53,7 @@ export function Preloader() {
   return (
     <div id="pre" ref={root} className={s.pre} role="status" aria-live="polite" aria-label="Loading the scene">
       <div className={s.inner}>
+        <div className={s.mark}>{!lifted && <LiveMark size={96} live />}</div>
         <div className={s.head}>
           <span className={s.name}>Harsh Sehra</span>
           <span className={`${s.pct} num`} aria-hidden="true">

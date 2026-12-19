@@ -9,6 +9,13 @@
 .inner {
   width: min(440px, 80vw);
 }
+.mark {
+  display: flex;
+  justify-content: center;
+  height: 96px;
+  margin-bottom: 36px;
+  color: var(--white);
+}
 .head {
   display: flex;
   justify-content: space-between;
