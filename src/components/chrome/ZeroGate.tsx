@@ -108,6 +108,8 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
       }}
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).closest("button")) return
+        e.preventDefault()
+        window.getSelection()?.removeAllRanges()
         e.currentTarget.setPointerCapture(e.pointerId)
         st.current.down = true
         movePen(e)

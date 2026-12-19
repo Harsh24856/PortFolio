@@ -5,6 +5,9 @@
   place-items: center;
   touch-action: none;
   cursor: none;
+  /* drawing must not select the label or anything under it */
+  -webkit-user-select: none;
+  user-select: none;
 }
 /* the stroke you draw: a white core with a soft blue-white bloom, wide
    enough to read as a line of light */

@@ -141,7 +141,7 @@ function Pen({ aim }: { aim: () => PenAim }) {
        toward you; it leans into the stroke and stands up a little when
        pressed */
     g.rotation.set(0.5 - s.press * 0.12, -0.35, -0.62 - THREE.MathUtils.clamp(s.vx * 0.012, -0.3, 0.3) + s.press * 0.08)
-    const scale = ((viewport.height * 0.44) / LEN) * (0.85 + 0.15 * s.show)
+    const scale = ((viewport.height * 0.72) / LEN) * (0.85 + 0.15 * s.show)
     g.scale.setScalar(scale)
     g.visible = s.show > 0.02
   })
