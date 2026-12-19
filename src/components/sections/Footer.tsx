@@ -9,13 +9,13 @@ export function Footer({ home = true }: { home?: boolean }) {
     <footer className={`${s.foot} ${home ? "" : s.compact}`} data-cam={home ? "5" : undefined}>
       {home && <FooterForm />}
       <div className={s.grid}>
-        <div className={s.brand} data-shape="mark">
+        <div className={s.brand}>
           <Mark size={34} />
           <p>
             {profile.role}, based in {profile.location}.
           </p>
         </div>
-        <div data-shape="keycap">
+        <div>
           <h2 className={s.h}>Sections</h2>
           <ul>
             {chapters.map((c) => (
@@ -27,7 +27,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             ))}
           </ul>
         </div>
-        <div data-shape="globe">
+        <div>
           <h2 className={s.h}>Elsewhere</h2>
           <ul>
             <li>
@@ -42,7 +42,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             </li>
           </ul>
         </div>
-        <div data-shape="envelope">
+        <div>
           <h2 className={s.h}>Reach</h2>
           <ul>
             <li>

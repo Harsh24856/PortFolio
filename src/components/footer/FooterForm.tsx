@@ -2,19 +2,17 @@
 
 import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
-import type { Shape } from "./ParticleForm"
+import type { Aim } from "./ParticleForm"
 
 const ParticleForm = dynamic(() => import("./ParticleForm"), { ssr: false })
 
-const CYCLE: Shape[] = ["zero", "keycap", "globe", "envelope", "mark"]
-
-/* Hosts the point cloud in the footer. Hovering anything in the footer
-   that carries data-shape morphs the cloud to that shape; hovering the
-   cloud itself steps to the next one. Mounted only while the footer is on
-   screen, and not at all without WebGL or with reduced motion. */
+/* Hosts the point cloud in the footer: a cube that bends where the pointer
+   is. The pointer is read over the whole box, so the name laid over the
+   cloud's foot does not get in the way. Mounted only while the footer is
+   on screen, and not at all without WebGL or with reduced motion. */
 export function FooterForm() {
   const box = useRef<HTMLDivElement>(null)
-  const shape = useRef<Shape>("zero")
+  const aim = useRef<Aim>({ x: 0, y: 0, in: false })
   const [live, setLive] = useState(false)
 
   /* the name under the cloud is sized to run exactly edge to edge */
@@ -43,27 +41,27 @@ export function FooterForm() {
       return
     const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "20% 0px" })
     io.observe(el)
-    let rest: Shape = "zero"
-    const over = (e: PointerEvent) => {
-      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-shape]")
-      shape.current = (t?.dataset.shape as Shape) ?? rest
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width
+      const y = (e.clientY - r.top) / r.height
+      aim.current = { x: x * 2 - 1, y: 1 - y * 2, in: x >= 0 && x <= 1 && y >= 0 && y <= 1 }
     }
-    const next = () => {
-      rest = CYCLE[(CYCLE.indexOf(rest) + 1) % CYCLE.length]
-      shape.current = rest
-    }
-    foot.addEventListener("pointerover", over)
-    el.addEventListener("pointerenter", next)
+    const leave = () => (aim.current = { ...aim.current, in: false })
+    foot.addEventListener("pointermove", move)
+    foot.addEventListener("pointerdown", move)
+    foot.addEventListener("pointerleave", leave)
     return () => {
       io.disconnect()
-      foot.removeEventListener("pointerover", over)
-      el.removeEventListener("pointerenter", next)
+      foot.removeEventListener("pointermove", move)
+      foot.removeEventListener("pointerdown", move)
+      foot.removeEventListener("pointerleave", leave)
     }
   }, [])
 
   return (
     <div ref={box} className="footer-form" aria-hidden="true">
-      {live && <ParticleForm shape={() => shape.current} />}
+      {live && <ParticleForm aim={() => aim.current} />}
     </div>
   )
 }
