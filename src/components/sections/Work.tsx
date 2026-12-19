@@ -18,7 +18,7 @@ export function Work() {
             <p className="eyebrow on-scene" data-reveal-fade>
               <span>03</span> Work
             </p>
-            <Heading id="work-h" lines={["Selected work."]} />
+            <Heading id="work-h" lines={["Selected *work.*"]} />
             <p className="body on-scene" data-reveal-fade>
               Four products built end to end, and four AI projects in the lab. Scroll to turn the ring; open a poster
               for how it was built.

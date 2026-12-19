@@ -6,7 +6,7 @@ import s from "./Footer.module.css"
 export function Footer({ home = true }: { home?: boolean }) {
   const href = (id: string) => (home ? `#${id}` : `/#${id}`)
   return (
-    <footer className={`${s.foot} ${home ? "" : s.compact}`} data-cam={home ? "6" : undefined}>
+    <footer className={`${s.foot} ${home ? "" : s.compact}`} data-cam={home ? "5" : undefined}>
       {home && <FooterForm />}
       <div className={s.grid}>
         <div className={s.brand} data-shape="mark">
@@ -53,6 +53,11 @@ export function Footer({ home = true }: { home?: boolean }) {
           </ul>
         </div>
       </div>
+      {home && (
+        <p className={s.wordmark} aria-hidden="true" data-chars>
+          {profile.name}
+        </p>
+      )}
       <div className={s.base}>
         <span>© 2026 {profile.name}</span>
         <a href={home ? "#top" : "/"} data-cursor>

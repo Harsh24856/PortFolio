@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import s from "./ScrollRuler.module.css"
 
-const LABELS = ["00 Index", "01 About", "02 Toolkit", "03 Work", "04 Datasheets", "05 Contact"]
+const LABELS = ["00 Index", "01 About", "02 Toolkit", "03 Work", "04 Contact"]
 const STEP = 120 /* px between chapter marks */
 const MINOR = 6 /* ticks per chapter */
 

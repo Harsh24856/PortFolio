@@ -24,11 +24,9 @@ export const CAM: Station[] = [
   { p: [0, 19.5, 2.4], t: [0, 0, -1.9], fov: 38, scan: -12, word: [0.84, 0.7, 0.32] },
   /* 3 work: a macro pass low over the left of the board, the cut beside it */
   { p: [-9.6, 2.5, 4.6], t: [-4.2, 0.9, 0.4], fov: 30, scan: -6.9, word: [0.62, 0.94, 0.28] },
-  /* 4 datasheets: side on, half the board opened up */
-  { p: [12.5, 3.2, 8.5], t: [0.5, 0.6, -0.6], fov: 34, scan: 1.2, word: [0.6, 0.94, 0.3] },
-  /* 5 contact: over the right hand, ready to type */
+  /* 4 contact: over the right hand, ready to type */
   { p: [4.5, 10.5, 10.5], t: [2.4, 0, -1.2], fov: 36, scan: -12, word: [0.5, 0.94, 0.32] },
-  /* 6 footer: the whole board from above and in front */
+  /* 5 footer: the whole board from above and in front */
   { p: [0, 24, 17], t: [0, -4.2, -1.6], fov: 32, scan: -12, word: [0.55, 0.94, 0.5] },
 ]
 

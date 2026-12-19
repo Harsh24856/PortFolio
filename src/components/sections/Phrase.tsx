@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import s from "./Phrase.module.css"
 
-const LINES = [["I", "build"], ["the", "interface,"], ["the", "API,"], ["the", "database"], ["and", "the", "models", "on", "top."]]
+const LINES = [["I", "build"], ["the", "*interface,*"], ["the", "API,"], ["the", "database"], ["and", "the", "models", "on", "*top.*"]]
 
 /* A pinned passage between the hero and About: one sentence assembling
    word by word out of depth as you scroll, with the board turning behind.
@@ -47,8 +47,8 @@ export function Phrase() {
           {LINES.map((line, i) => (
             <span key={i} className={s.line}>
               {line.map((w, j) => (
-                <span key={j} className={s.word} data-w>
-                  {w}
+                <span key={j} className={`${s.word} ${w.startsWith("*") ? "serif" : ""}`} data-w>
+                  {w.replaceAll("*", "")}
                 </span>
               ))}
             </span>

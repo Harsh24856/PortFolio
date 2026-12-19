@@ -110,3 +110,26 @@
     grid-column: 1 / -1;
   }
 }
+
+/* the name, set across the whole width, rising letter by letter as the
+   page ends (see lib/motion) */
+.wordmark {
+  position: relative;
+  margin: 0 0 clamp(18px, 3vh, 32px);
+  overflow: hidden;
+  font-size: clamp(48px, 12.4vw, 260px);
+  font-weight: 500;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--white) 30%, rgba(143, 180, 255, 0.25));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark :global(span) {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+}

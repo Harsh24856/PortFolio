@@ -42,6 +42,7 @@
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 
   --font-sans: var(--font-archivo), system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
   --font-mono: var(--font-b612), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
@@ -422,4 +423,17 @@ html.nav-open body {
   :root {
     --rail-w: 0px;
   }
+}
+
+/* the accent: a word or two of a heading in a serif italic, slightly larger
+   so its x-height meets the sans */
+.display em,
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+  padding-right: 0.04em;
 }

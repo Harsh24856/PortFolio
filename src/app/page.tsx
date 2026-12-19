@@ -10,7 +10,7 @@ import { Hero } from "@/components/sections/Hero"
 import { About } from "@/components/sections/About"
 import { Phrase } from "@/components/sections/Phrase"
 import { Work } from "@/components/sections/Work"
-import { Datasheets } from "@/components/sections/Datasheets"
+import { Marquee } from "@/components/sections/Marquee"
 import { Toolkit } from "@/components/sections/Toolkit"
 import { Contact } from "@/components/sections/Contact"
 import { Footer } from "@/components/sections/Footer"
@@ -38,8 +38,8 @@ export default function Home() {
           <Phrase />
           <About />
           <Toolkit />
+          <Marquee />
           <Work />
-          <Datasheets />
           <Contact />
         </main>
         <Footer />
