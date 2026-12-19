@@ -1,6 +1,13 @@
 .foot {
   position: relative;
-  padding: clamp(160px, 34vh, 360px) var(--pad) clamp(26px, 4vh, 40px) calc(var(--pad) + var(--rail-w));
+  /* the top of the footer is the point cloud's stage, on deep navy over
+     the board */
+  padding: min(76vh, 680px) var(--pad) clamp(26px, 4vh, 40px) calc(var(--pad) + var(--rail-w));
+}
+.foot:not(.compact) {
+  background:
+    radial-gradient(55% 45% at 50% 34%, rgba(59, 102, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, transparent, var(--void) 18%);
 }
 /* on pages without the board overhead there is nothing to make room for */
 .compact {
@@ -16,6 +23,21 @@
 .grid,
 .base {
   position: relative;
+}
+/* the point cloud fills the space above the links, right of centre */
+.foot > :global(.footer-form) {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 1100px);
+  height: min(76vh, 680px);
+  transform: translateX(-50%);
+  cursor: crosshair;
+}
+@media (max-width: 860px) {
+  .foot > :global(.footer-form) {
+    width: 100%;
+  }
 }
 .grid {
   display: grid;

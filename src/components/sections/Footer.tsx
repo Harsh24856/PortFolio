@@ -1,19 +1,21 @@
 import { chapters, profile } from "@/content/profile"
 import { Mark } from "@/components/chrome/Mark"
+import { FooterForm } from "@/components/footer/FooterForm"
 import s from "./Footer.module.css"
 
 export function Footer({ home = true }: { home?: boolean }) {
   const href = (id: string) => (home ? `#${id}` : `/#${id}`)
   return (
     <footer className={`${s.foot} ${home ? "" : s.compact}`} data-cam={home ? "6" : undefined}>
+      {home && <FooterForm />}
       <div className={s.grid}>
-        <div className={s.brand}>
+        <div className={s.brand} data-shape="mark">
           <Mark size={34} />
           <p>
             {profile.role}, based in {profile.location}.
           </p>
         </div>
-        <div>
+        <div data-shape="keycap">
           <h2 className={s.h}>Sections</h2>
           <ul>
             {chapters.map((c) => (
@@ -25,7 +27,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             ))}
           </ul>
         </div>
-        <div>
+        <div data-shape="globe">
           <h2 className={s.h}>Elsewhere</h2>
           <ul>
             <li>
@@ -40,7 +42,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             </li>
           </ul>
         </div>
-        <div>
+        <div data-shape="envelope">
           <h2 className={s.h}>Reach</h2>
           <ul>
             <li>

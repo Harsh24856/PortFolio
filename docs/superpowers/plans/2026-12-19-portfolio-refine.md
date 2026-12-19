@@ -112,7 +112,7 @@ Reference: the owner shared why.zero.university. As with the ring, we take the i
 ### Phase 6 — Footer particle object (2 days)
 - `src/components/footer/ParticleForm.tsx` (R3F): about 40k points, additive blue-white, the same grid and crosshairs as the reference, and mono labels with square bullets for real facts from `profile.ts` (no made-up numbers).
 - Shapes are sampled with `MeshSurfaceSampler` into one position buffer per shape; a vertex shader blends between two buffers with `uMorph`, tweened by GSAP, with noise on the way so points scatter and regroup.
-- Hover map: resting = head scan; "Sections" = keycap; "Elsewhere" = globe; "Reach" = envelope; "Back to top" = the `Mark`. The pointer pushes points away gently.
+- Hover map as built: resting = the zero (a ring, echoing the entry gate); "Sections" = keycap; "Elsewhere" = globe; "Reach" = envelope; the name block = the H of the mark; hovering the cloud itself steps through them. No head scan: three ships no head model, and the shapes are all procedural, so nothing needs a licence or a download.
 - Head model: Lee Perry-Smith head scan (CC BY 3.0) with a credit line in the footer, as in the reference.
 - The engine pauses while the footer object runs (bus event `scene:pause`).
 - **Done when:** each hover morph takes under 900 ms at 60 fps on a mid laptop, touch devices cycle shapes on tap, and reduced motion shows a still frame.
