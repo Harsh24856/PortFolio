@@ -168,3 +168,11 @@ Each one extends work already on the site, so the portfolio reads as one story r
 1. Footer shapes: head scan first, or the `Mark` first?
 2. ~~Keep the cloth hang on the cards?~~ Decided 2026-12-19: replaced by the poster ring.
 3. Show the "In the lab" row now, or only after the first AI project ships?
+
+## Phase 8 results (2026-12-19)
+
+- `next build` passes; every route prerenders.
+- Home page initial JS: 669 KB raw, 209 KB gzipped (11 chunks). All chunks together: 2.2 MB raw, 623 KB gzipped, against the 1.4 MB / 406 KB baseline; the growth is in lazy chunks (R3F, Vanta, liquid glass, Paper shaders) that load only near their sections.
+- Reduced motion: no entry gate, Work shows the poster grid, no page errors.
+- 390 px phone: no sideways overflow; the ring scales up on portrait screens and runs past the edges as it turns; the caption sits above the wrapped project index; the footer cloud fits.
+- Left out on purpose: the live animated poster on case studies (the baked poster is the same picture, without two more WebGL contexts), and the head scan in the footer (no licensed model ships with three; the shapes are procedural).

@@ -138,7 +138,9 @@ function Posters({
     const gather = smooth(0.14, 0.4, p)
     const unroll = smooth(0.8, 0.96, p)
     const spin = -p * Math.PI * 2.4 - t * 0.04
-    const scale = Math.min(1, viewport.width / 11)
+    /* on a portrait screen the ring may run past the edges: it turns, so the
+       front stays in view and the posters stay readable */
+    const scale = Math.min(1, viewport.width / 7)
     let best = -1
     let bestZ = -Infinity
 
