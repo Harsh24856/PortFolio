@@ -307,9 +307,13 @@ figure {
 html.is-loading,
 html.is-loading body,
 html.nav-open,
-html.nav-open body,
-html.work-open,
-html.work-open body {
+html.nav-open body {
+  overflow: hidden;
+}
+/* an open project holds the page still. Only the root is locked: hiding
+   the body's overflow too would make the body the scroller, and the
+   pinned Work stage would drop out of view. */
+html.work-open {
   overflow: hidden;
 }
 

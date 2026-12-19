@@ -123,6 +123,15 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
   }, [])
   const close = useCallback(() => show(-1), [show])
   useEffect(() => () => document.documentElement.classList.remove("work-open"), [])
+  /* a finger dragging outside the open panel must not scroll the page */
+  useEffect(() => {
+    if (open < 0) return
+    const hold = (e: TouchEvent) => {
+      if (!(e.target as Element).closest("[role=dialog]")) e.preventDefault()
+    }
+    document.addEventListener("touchmove", hold, { passive: false })
+    return () => document.removeEventListener("touchmove", hold)
+  }, [open])
 
   /* from the index: open the copy of that project facing you, else the first */
   const openSlug = (slug: string) => {
