@@ -22,7 +22,9 @@ export function Nav({ home = true }: { home?: boolean }) {
   useEffect(() => {
     const onScroll = () => {
       setStuck(window.scrollY > 40)
-      setDocked(home && window.scrollY > window.innerHeight * 0.9)
+      /* not once Contact itself is on screen: the form is the call to action */
+      const c = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity
+      setDocked(home && window.scrollY > window.innerHeight * 0.9 && c > window.innerHeight * 0.6)
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
