@@ -3,31 +3,37 @@
 import { Canvas, useFrame } from "@react-three/fiber"
 import { useMemo, useRef } from "react"
 import * as THREE from "three"
+import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js"
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
 const COUNT = 24000
-const SIZE = 2.5
 
-/* A cube drawn in points: most on its faces, the rest packed along its
-   twelve edges so the form reads clearly as it turns. */
-function cube(): Float32Array {
+/* A keyboard key drawn in points: a rounded cap that tapers toward a
+   smaller top with a shallow dish, like the keys on the board above. */
+function keycap(): Float32Array {
+  const g = new RoundedBoxGeometry(2.6, 1.6, 2.6, 6, 0.32)
+  const p = g.attributes.position as THREE.BufferAttribute
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i)
+    const y = p.getY(i)
+    const z = p.getZ(i)
+    const k = 1 - ((y + 0.8) / 1.6) * 0.28
+    const dish = y > 0.65 ? 0.2 * (1 - (x * x + z * z) / 1.8) : 0
+    p.setXYZ(i, x * k, y - dish, z * k)
+  }
+  const sampler = new MeshSurfaceSampler(new THREE.Mesh(g.toNonIndexed())).build()
   const out = new Float32Array(COUNT * 3)
-  const h = SIZE / 2
-  const r = () => (Math.random() * 2 - 1) * h
-  const s = () => (Math.random() < 0.5 ? -h : h)
+  const v = new THREE.Vector3()
   for (let i = 0; i < COUNT; i++) {
-    const v = [r(), r(), r()]
-    const axis = Math.floor(Math.random() * 3)
-    v[axis] = s()
-    /* one in three on an edge: a second axis pinned to a face too */
-    if (Math.random() < 0.33) v[(axis + 1 + Math.floor(Math.random() * 2)) % 3] = s()
-    out.set(v, i * 3)
+    sampler.sample(v)
+    out.set([v.x, v.y, v.z], i * 3)
   }
   return out
 }
 
-/* The pointer bends the cube where it is. Around it, points are pushed
+/* The pointer bends the key where it is. Around it, points are pushed
    outward and toward you, and a ripple runs out from it, all in view
-   space so the dent follows the cursor whichever face is turned to you. */
+   space so the dent follows the cursor whichever side is turned to you. */
 const vert = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
@@ -82,7 +88,7 @@ function makeCloud() {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   })
-  return { geo: g, mat: m, to: cube() }
+  return { geo: g, mat: m, to: keycap() }
 }
 
 /** the pointer over the cloud's box, -1 to 1 each way, and whether it is in */
@@ -102,7 +108,7 @@ function Cloud({ aim }: { aim: () => Aim }) {
     /* fill the stage, but stay inside a narrow (portrait) one */
     g.scale.setScalar(Math.min(1, viewport.width / 4.4))
 
-    /* the points swarm in from scattered and settle on the cube */
+    /* the points swarm in from scattered and settle on the key */
     if (!settled.current) {
       const a = (pt.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array
       const seed = (pt.geometry.attributes.aSeed as THREE.BufferAttribute).array as Float32Array
@@ -143,7 +149,7 @@ function Cloud({ aim }: { aim: () => Aim }) {
   )
 }
 
-/* The footer's point cloud: one cube that bends under the cursor. */
+/* The footer's point cloud: one keyboard key that bends under the cursor. */
 export default function ParticleForm({ aim }: { aim: () => Aim }) {
   return (
     <Canvas camera={{ position: [0, 0, 6.2], fov: 40 }} dpr={[1, 1.75]} gl={{ alpha: true, antialias: false }}>

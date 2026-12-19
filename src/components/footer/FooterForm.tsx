@@ -6,7 +6,7 @@ import type { Aim } from "./ParticleForm"
 
 const ParticleForm = dynamic(() => import("./ParticleForm"), { ssr: false })
 
-/* Hosts the point cloud in the footer: a cube that bends where the pointer
+/* Hosts the point cloud in the footer: a key that bends where the pointer
    is. The pointer is read over the whole box, so the name laid over the
    cloud's foot does not get in the way. Mounted only while the footer is
    on screen, and not at all without WebGL or with reduced motion. */

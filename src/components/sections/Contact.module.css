@@ -7,8 +7,16 @@
   align-items: center;
 }
 .copy {
+  /* above the fixed scene canvas, which otherwise paints over the text */
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 22px;
+}
+/* the light keycaps pass behind this text: a dark halo keeps it readable */
+.copy p,
+.copy a {
+  text-shadow: 0 0 14px rgb(var(--void-rgb) / 0.95), 0 1px 3px rgb(var(--void-rgb) / 0.9);
 }
 .reach {
   list-style: none;
@@ -29,7 +37,7 @@
   font-size: 15.5px;
 }
 .reach a span:first-child {
-  color: var(--silver);
+  color: rgba(245, 248, 255, 0.8);
 }
 .reach b {
   font-weight: 450;

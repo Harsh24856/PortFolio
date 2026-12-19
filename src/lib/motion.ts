@@ -21,7 +21,8 @@ export async function startMotion(lenis: Lenis | null): Promise<() => void> {
 
   /* headers leave slower than the page and dim, so sections overlap in depth */
   document.querySelectorAll<HTMLElement>(".sec [data-reveal]:has(> .display), .sec header[data-reveal]").forEach((el) => {
-    if (el.closest("#hero")) return
+    /* a header that carries links (Contact's) must stay legible and usable */
+    if (el.closest("#hero") || el.querySelector("a, button, form")) return
     tweens.push(
       gsap.to(el, {
         yPercent: -35,
