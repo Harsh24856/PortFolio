@@ -6,7 +6,8 @@
     "dev": "next dev -p 4000",
     "build": "next build",
     "start": "next start -p 4000",
-    "lint": "eslint"
+    "lint": "eslint",
+    "bake:art": "node scripts/bake-art.mjs"
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.84",
@@ -29,6 +30,7 @@
     "@types/three": "^0.186.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

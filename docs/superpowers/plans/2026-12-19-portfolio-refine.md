@@ -1,6 +1,6 @@
 # Portfolio refine plan
 
-Keep the current site: the keyboard scene, the chapters (00–05), the cloth cards, the datasheet book and the case studies. Lift it with seven libraries, a new palette, made-for-us project art and a particle footer. No rebuild.
+Keep the current site: the keyboard scene, the chapters (00–05), the datasheet book and the case studies. The Work section is the one part rebuilt: the cloth cards become a 3D poster ring (revised 2026-12-19, see Phase 4b). Lift it with seven libraries, a new palette, made-for-us project art and a particle footer. No rebuild.
 
 ## Direction
 
@@ -9,7 +9,8 @@ Keep the current site: the keyboard scene, the chapters (00–05), the cloth car
 | Base black | `#000000` flat | Matte blue-black: page `#05070d`, panels `#0a0e18`, fine film grain over everything |
 | Blue | `#7aa7ff` signal | Same role (light, never paint), a little brighter: `#8fb4ff` / deep `#3b66ff` |
 | White | `#f4f5f7` flat | Luminous white `#f5f8ff`: soft blue-white bloom on display text, and a specular sweep across headings as they enter, as if lit from a lamp |
-| Project images | Screenshots in `public/shots` | Our own key art per project (shader gradient + liquid-metal emblem), baked to `public/art/<slug>.webp` |
+| Project images | Screenshots in `public/shots` | Our own portrait poster per project (shader gradient + liquid-metal emblem + the name set in type), baked to `public/art/<slug>.jpg` |
+| Work section | Cloth cards | A scroll-driven 3D poster ring: scattered posters gather into a spinning ring, face you one at a time, then unroll into a tilted wall |
 | Footer | Links only | A blue-white particle object (head scan first) that changes shape when you hover the footer links |
 
 The reference for the footer and the palette is the "orvane" hero the owner shared: deep blue-black, a point-cloud head, mono stat labels with small square bullets, a grid of crosshairs.
@@ -21,10 +22,10 @@ The reference for the footer and the palette is the "orvane" hero the owner shar
 | Lenis | Smooth scroll, one ticker with GSAP | Whole page (off under reduced motion) |
 | GSAP | ScrollTrigger reveals and pins, SplitText headings, Flip, Observer for scroll velocity | All sections |
 | three (existing `src/engine`) | Keyboard scene stays as is; only colours change | Hero → Contact |
-| React Three Fiber | Particle morph object | Footer |
+| React Three Fiber | Poster ring; particle morph object | Work; Footer |
 | ShaderGradient | Project key art and case-study heroes | Work, `/work/[slug]` |
 | Paper `LiquidMetal` | The `Mark` logo as liquid chrome; project emblems | Preloader, nav, key art |
-| liquid-glass-js | Real refraction plates | Project card plates, case-study header cards |
+| liquid-glass-js | A refracting lens that follows the pointer | Case-study poster |
 | Vanta `NET` | Signal mesh behind the form | Contact |
 
 ### Hard limits
@@ -48,7 +49,7 @@ Each phase ends with `npm run build` passing, a look in the browser at desktop a
 **Results (2026-12-19):**
 - Baseline: all JS chunks 1.4 MB raw, 406 KB gzipped.
 - Vanta `NET` runs on three 0.186 when passed `THREE` explicitly. No fallback needed.
-- liquid-glass-js refracts an `<img>` correctly. Its glass is `position: fixed` and is moved by `moveTo`, so it suits a lens that follows the pointer better than a plate pinned to a scrolling card. Decision: it becomes a lens over flat art (case-study hero, In the lab cards). The cloth cards keep their cloth, since their image is hidden once the fabric carries it and a clone would be blank.
+- liquid-glass-js refracts an `<img>` correctly. Its glass is `position: fixed` and is moved by `moveTo`, so it suits a lens that follows the pointer better than a plate pinned to a scrolling card. Decision: it becomes a lens over the flat poster on case-study pages.
 - Paper `LiquidMetal` renders an SVG passed as `image`.
 
 ### Phase 1 — Foundation: palette, light, scroll (1 day)
@@ -71,17 +72,26 @@ Each phase ends with `npm run build` passing, a look in the browser at desktop a
 - The static SVG stays as the fallback (no WebGL, reduced motion, before hydration).
 - **Done when:** the preloader-to-nav hand-off is clean at 60 fps and the fallback matches in size.
 
-### Phase 4 — Project art and the Work section (2 days)
-- Art direction: one key art per project, all in the palette (blue-black, signal blue, luminous white), each with its own motif:
-  - UAV Engine: terrain contour lines + a flight path; emblem = rotor.
-  - Bassh: a crowd of light points pulsing like a venue; emblem = ticket.
-  - DocSpace: a clean grid of panels resolving into focus; emblem = document.
-  - MatriCare: a soft heartbeat wave over a warm-cool gradient; emblem = heart line.
-- `src/art/`: a `KeyArt` component (ShaderGradient plane + `LiquidMetal` emblem + mono label) and a page `/art-lab?slug=` that renders one at 1600×1000.
-- `scripts/bake-art.mjs`: Playwright opens each `/art-lab` page and saves `public/art/<slug>.webp`. `projects.ts` points `image` at those; `public/shots` is removed.
-- Cloth cards keep their cloth, now carrying the art. A liquid-glass plate holds the name, year and stack over the lower third of each card.
-- Case-study hero: the live `KeyArt` (ShaderGradient moving), baked webp as poster and fallback.
-- **Done when:** four baked images exist, the cards and case studies use them, and the glass plate refracts in all three browsers.
+### Phase 4a — Poster key art (1 day)
+- Art direction: one portrait poster (4:5) per project, all in the palette (blue-black, signal blue, luminous white) with one accent hue each, and the emblem in liquid chrome: UAV Engine = rotor, Bassh = ticket, DocSpace = document, MatriCare = heart line; the four lab projects get theirs too.
+- Each poster sets the project name large in Archivo wide at the top, an index and kind in mono at the foot, on the survey grid with crosshairs.
+- `src/components/art/KeyArt.tsx` (ShaderGradient + `LiquidMetal` + type), `src/content/art.ts` (per-project settings), dev-only `/art-lab?slug=` at 1200×1500.
+- `scripts/bake-art.mjs` (`npm run bake:art`): Playwright drives Chrome against the dev server and writes `public/art/<slug>.jpg`. `projects.ts` points `image` at those; `public/shots` goes, except `harsh.jpg`.
+- **Done when:** eight posters are baked and the datasheet book and case pages use them.
+
+### Phase 4b — The poster ring (2 days)
+Reference: the owner shared premotio.com. We take the idea of its scroll sequence, not its code or assets: posters drift scattered in 3D, gather into a ring, then lay out as a tilted wall.
+
+- `src/components/work/PosterRing.tsx` (R3F), inside a pinned Work section about 450vh tall. Scroll progress (ScrollTrigger on Lenis) drives one timeline:
+  1. **Scatter (0–0.2):** 24 posters (the 8 posters, three times over) float at random depths and angles, drifting slowly.
+  2. **Gather (0.2–0.4):** each poster flies to its slot on a vertical ring and turns to face out; the ring tilts a few degrees toward the camera.
+  3. **Spin (0.4–0.8):** scrolling turns the ring. The poster facing the camera brightens and the DOM caption beside it shows its name, kind, year and "Open case study". Hovering a poster lifts it toward you; clicking a shipped project opens its case study.
+  4. **Wall (0.8–1):** the ring unrolls into a rotated grid of posters drifting sideways, and the section's heading rises over it on the way out.
+- Material: one textured plane per poster with a shader that splits the red and blue channels in proportion to scroll speed (the motion smear in the reference), and a soft blue rim light.
+- Accessibility: the canvas is `aria-hidden`; a real list of project links sits in the DOM (visible to keyboard focus, and as the layout without WebGL). Reduced motion and the low tier get a static grid of the baked posters.
+- Budget: the keyboard engine stops drawing while the ring section is pinned (new bus event `scene:hold`), so only one WebGL scene runs.
+- Retired: `ClothCard.tsx` and `src/engine/cloth.ts`.
+- **Done when:** the four stages run at 60 fps on a mid laptop, scrolling back reverses cleanly, every shipped project opens from the ring and from the link list, and the fallback grid works with WebGL off.
 
 ### Phase 5 — Contact signal mesh (½ day)
 - Vanta `NET` (or the phase 0 fallback) behind the contact form: signal-blue points, few lines, mouse pull.
@@ -96,9 +106,10 @@ Each phase ends with `npm run build` passing, a look in the browser at desktop a
 - The engine pauses while the footer object runs (bus event `scene:pause`).
 - **Done when:** each hover morph takes under 900 ms at 60 fps on a mid laptop, touch devices cycle shapes on tap, and reduced motion shows a still frame.
 
-### Phase 7 — "In the lab" AI projects (½ day, content later)
-- A second row under Work for the four AI projects below, marked "In the lab" with their status. No metrics or outcomes until they are built.
-- Each gets key art from the phase 4 pipeline. Case-study pages open only once a project ships.
+### Phase 7 — In the lab, and the case-study lens (½ day)
+- The four AI projects below ride in the ring as posters marked "In the lab", with their status in the caption. No metrics or outcomes until they are built, and no case-study page until each ships.
+- The DOM link list gets an "In the lab" group with a one-line summary for each.
+- Case-study pages: the live `KeyArt` heads the page, with a liquid-glass lens that follows the pointer over the baked poster beside the facts.
 
 ### Phase 8 — Performance, access and polish (1 day)
 - Compare against the phase 0 baseline: LCP, CLS, JS size, frame time. Each WebGL effect is a dynamic import.
@@ -107,7 +118,7 @@ Each phase ends with `npm run build` passing, a look in the browser at desktop a
 - Playwright screenshots of every chapter at 390, 768 and 1440 widths.
 - **Done when:** scores are no worse than the baseline and every chapter has a screenshot.
 
-Rough total: about 9 working days.
+Rough total: about 10 working days.
 
 ## Four AI projects to build next
 
@@ -144,5 +155,5 @@ Each one extends work already on the site, so the portfolio reads as one story r
 ## Open decisions
 
 1. Footer shapes: head scan first, or the `Mark` first?
-2. Keep the cloth hang on the cards, or flat cards with only the glass plate?
+2. ~~Keep the cloth hang on the cards?~~ Decided 2026-12-19: replaced by the poster ring.
 3. Show the "In the lab" row now, or only after the first AI project ships?

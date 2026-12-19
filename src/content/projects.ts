@@ -1,4 +1,4 @@
-/* One source of truth for every place a project appears: the cloth cards, the
+/* One source of truth for every place a project appears: the poster ring, the
    datasheet book, the toolkit matrix and the case-study pages. Facts here come
    from the resume and the shipped products; nothing is estimated. */
 
@@ -41,9 +41,8 @@ export const projects: Project[] = [
     kind: "Digital twin",
     summary:
       "A digital twin of a UAV piston engine. A live physics simulation feeds neural networks that flag faults and estimate remaining engine life.",
-    image: "/shots/uav.jpg",
-    imageAlt:
-      "UAV Engine dashboard: live telemetry feed with altitude, throttle and airspeed gauges, engine health and fault status panels.",
+    image: "/art/uav-engine.jpg",
+    imageAlt: "Poster for UAV Engine: a rotor in liquid chrome over a blue shader gradient.",
     stack: ["Next.js", "FastAPI", "Python", "TensorFlow", "Keras", "Supabase"],
     links: [{ label: "Source on GitHub", href: "https://github.com/Harsh24856/AirSim" }],
     problem:
@@ -103,8 +102,8 @@ export const projects: Project[] = [
     kind: "Community and events",
     summary:
       "Real-time discovery of nearby clubs, communities and events, with live heatmaps of where the city is tonight.",
-    image: "/shots/bassh.jpg",
-    imageAlt: "Bassh mobile app: a city map with a heatmap of club activity and rated venue pins.",
+    image: "/art/bassh.jpg",
+    imageAlt: "Poster for Bassh: a ticket in liquid chrome over a blue shader gradient.",
     stack: ["Next.js", "React Native", "Expo", "Node.js", "PostgreSQL", "Supabase"],
     links: [{ label: "Live site", href: "https://bassh-green.vercel.app" }],
     problem:
@@ -163,8 +162,8 @@ export const projects: Project[] = [
     kind: "Healthcare hiring",
     summary:
       "Doctor verification and hospital hiring. OCR reads the medical licence, an automated check confirms it against the registry.",
-    image: "/shots/docspace.jpg",
-    imageAlt: "DocSpace landing page: Connect, Collaborate, Save Lives, with an illustration of a doctor at a laptop.",
+    image: "/art/docspace.jpg",
+    imageAlt: "Poster for DocSpace: a document in liquid chrome over a blue shader gradient.",
     stack: ["React", "Node.js", "Express", "PostgreSQL", "Supabase", "Docker", "Google Vision", "Socket.IO", "Python", "Playwright"],
     links: [{ label: "Live site", href: "https://doc-space-pink.vercel.app" }],
     problem:
@@ -225,8 +224,8 @@ export const projects: Project[] = [
     kind: "Maternal health",
     summary:
       "Offline-first maternal health risk detection with machine learning, built for places where clinics are far.",
-    image: "/shots/matricare.jpg",
-    imageAlt: "MatriCare cover art: a mother and child silhouetted against a tricolour wash.",
+    image: "/art/matricare.jpg",
+    imageAlt: "Poster for MatriCare: a heart with a pulse line in liquid chrome over a blue shader gradient.",
     stack: ["React", "React Native", "Node.js", "PostgreSQL", "Python"],
     links: [{ label: "Source on GitHub", href: "https://github.com/Harsh24856/Matri_App" }],
     problem:
