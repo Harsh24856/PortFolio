@@ -28,7 +28,7 @@
   pointer-events: none;
   background:
     radial-gradient(60% 34% at 50% 46%, rgba(47, 91, 255, 0.2), transparent 70%),
-    radial-gradient(circle at 50% 50%, #07090e 0, #000 75%);
+    radial-gradient(circle at 50% 50%, var(--panel) 0, var(--void) 75%);
 }
 .poster::after {
   content: "";
@@ -48,5 +48,5 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(125% 95% at 50% 42%, transparent 46%, rgba(0, 0, 0, 0.6) 100%);
+  background: radial-gradient(125% 95% at 50% 42%, transparent 46%, rgb(var(--void-rgb) / 0.6) 100%);
 }

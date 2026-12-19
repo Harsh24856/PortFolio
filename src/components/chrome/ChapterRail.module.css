@@ -72,7 +72,7 @@
   transform: translate3d(-6px, 0, 0);
   pointer-events: none;
   transition: opacity 0.3s var(--ease), transform 0.4s var(--ease-out);
-  text-shadow: 0 1px 14px #000;
+  text-shadow: 0 1px 14px var(--void);
 }
 .stop:hover .tip,
 .stop:focus-visible .tip {

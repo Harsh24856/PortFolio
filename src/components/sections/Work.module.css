@@ -44,7 +44,7 @@
   position: relative;
   aspect-ratio: 16 / 10;
   border-radius: var(--r-lg);
-  background: #000;
+  background: var(--void);
   outline: 1px solid var(--line);
   outline-offset: -1px;
   transition: outline-color 0.4s var(--ease);
@@ -66,7 +66,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--r-lg);
-  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.82));
+  background: linear-gradient(180deg, transparent 40%, rgb(var(--void-rgb) / 0.82));
   pointer-events: none;
 }
 .card:hover .img,
@@ -127,7 +127,7 @@
   font-size: 15.5px;
   line-height: 1.6;
   color: var(--silver);
-  text-shadow: 0 1px 18px #000;
+  text-shadow: 0 1px 18px var(--void);
 }
 .stack {
   margin-top: 10px;

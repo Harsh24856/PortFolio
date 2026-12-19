@@ -669,7 +669,7 @@ export async function buildKeyboard(
    that leaves a cold line along the far edges. */
 export function buildEnvironment(renderer: THREE.WebGLRenderer) {
   const env = new THREE.Scene()
-  env.background = new THREE.Color(0x000000)
+  env.background = new THREE.Color(0x05070d)
   const panel = (w: number, h: number, col: THREE.Color, p: [number, number, number]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }))
     m.position.set(...p)

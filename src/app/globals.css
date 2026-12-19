@@ -1,21 +1,31 @@
 /* ============================================================== tokens
-   Black, white and a little blue. Blue is light, never paint: it marks what
-   is live (focus, the active chapter, a signal in flight) and is never used
-   to fill an area. */
+   Matte blue-black, luminous white and a little blue. Blue is light, never
+   paint: it marks what is live (focus, the active chapter, a signal in
+   flight) and is never used to fill an area. White is lit: display type
+   carries a faint blue-white bloom, as if seen against a lamp. */
+@property --sheen {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
 :root {
-  --void: #000000;
-  --white: #f4f5f7;
-  --silver: #a9afb8;
-  --steel: #777d87;
-  --signal: #7aa7ff;
-  --signal-deep: #2f5bff;
-  --signal-glow: rgba(122, 167, 255, 0.32);
+  --void: #05070d;
+  --void-rgb: 5 7 13;
+  --panel: #0a0e18;
+  --white: #f5f8ff;
+  --silver: #aab1bf;
+  --steel: #78808f;
+  --signal: #8fb4ff;
+  --signal-deep: #3b66ff;
+  --signal-glow: rgba(143, 180, 255, 0.32);
+  /* the bloom on lit white type */
+  --lum: 0 0 1px rgba(245, 248, 255, 0.55), 0 0 18px rgba(160, 190, 255, 0.26), 0 0 46px rgba(110, 150, 255, 0.12);
 
-  --line: rgba(244, 245, 247, 0.12);
-  --line-soft: rgba(244, 245, 247, 0.07);
-  --line-strong: rgba(244, 245, 247, 0.26);
-  --veil: rgba(0, 0, 0, 0.62);
-  --pane: rgba(10, 12, 16, 0.58);
+  --line: rgba(245, 248, 255, 0.12);
+  --line-soft: rgba(245, 248, 255, 0.07);
+  --line-strong: rgba(245, 248, 255, 0.26);
+  --veil: rgb(var(--void-rgb) / 0.62);
+  --pane: rgba(10, 14, 24, 0.58);
 
   --r-xs: 2px;
   --r-sm: 6px;
@@ -60,6 +70,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+/* matte: a fine, still grain over everything, so the black reads as a
+   surface rather than an absence */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 ::selection {
   background: var(--signal-deep);
@@ -149,7 +170,41 @@ figure {
 }
 /* copy sitting straight on the scene gets a soft dark halo, not a box */
 .on-scene {
-  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 24px rgb(var(--void-rgb) / 0.92), 0 0 2px rgb(var(--void-rgb) / 0.6);
+}
+/* lit white: the bloom over the dark halo */
+.lum,
+.lead.on-scene {
+  text-shadow: var(--lum), 0 1px 24px rgb(var(--void-rgb) / 0.92);
+}
+/* display lines are filled with a light band that sweeps across once as the
+   heading arrives (--sheen runs 100% to 0%). The fill is a clipped
+   background, so the bloom and halo are filters: a text-shadow would paint
+   over a clipped fill. */
+.display .mask-line > span {
+  background: linear-gradient(
+      100deg,
+      var(--white) 0 38%,
+      #ffffff 45%,
+      #d4e2ff 49%,
+      #ffffff 53%,
+      var(--white) 60% 100%
+    )
+    var(--sheen) 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(150, 185, 255, 0.22)) drop-shadow(0 1px 18px rgb(var(--void-rgb) / 0.85));
+}
+.js-motion [data-reveal] .display,
+.js-motion .display[data-reveal] {
+  --sheen: 100%;
+  transition: --sheen 1.8s var(--ease-io) 0.5s;
+}
+.js-motion [data-reveal].is-in .display,
+.js-motion .display[data-reveal].is-in {
+  --sheen: 0%;
 }
 
 /* =========================================================== utilities */
@@ -263,12 +318,12 @@ html.nav-open body {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.42) 18%, rgba(0, 0, 0, 0.42) 82%, transparent),
-    radial-gradient(120% 70% at 30% 50%, rgba(0, 0, 0, 0.35), transparent 70%);
+    linear-gradient(180deg, transparent, rgb(var(--void-rgb) / 0.42) 18%, rgb(var(--void-rgb) / 0.42) 82%, transparent),
+    radial-gradient(120% 70% at 30% 50%, rgb(var(--void-rgb) / 0.35), transparent 70%);
 }
 @media (max-width: 860px) {
   .sec::before {
-    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6) 12%, rgba(0, 0, 0, 0.6) 88%, transparent);
+    background: linear-gradient(180deg, transparent, rgb(var(--void-rgb) / 0.6) 12%, rgb(var(--void-rgb) / 0.6) 88%, transparent);
   }
 }
 

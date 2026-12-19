@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Archivo, B612_Mono } from "next/font/google"
 import { bootScript } from "@/lib/boot"
 import { profile, siteUrl } from "@/content/profile"
+import "lenis/dist/lenis.css"
 import "./globals.css"
 
 const archivo = Archivo({
@@ -38,7 +39,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#05070d",
   colorScheme: "dark",
 }
 

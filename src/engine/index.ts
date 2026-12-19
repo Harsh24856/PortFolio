@@ -54,7 +54,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !usePost, alpha: false, powerPreference: "high-performance" })
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP))
   renderer.setSize(vpW(), vpH(), true)
-  renderer.setClearColor(0x000000, 1)
+  renderer.setClearColor(0x05070d, 1)
   const setDirect = () => {
     renderer.toneMapping = usePost ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
