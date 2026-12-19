@@ -15,14 +15,19 @@ export function Nav({ home = true }: { home?: boolean }) {
   const { id } = useChapter()
   const [open, setOpen] = useState(false)
   const [stuck, setStuck] = useState(false)
+  /* past the hero the call to action drops into a dock at the bottom */
+  const [docked, setDocked] = useState(false)
   const burger = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 40)
+    const onScroll = () => {
+      setStuck(window.scrollY > 40)
+      setDocked(home && window.scrollY > window.innerHeight * 0.9)
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+  }, [home])
 
   useEffect(() => {
     if (!open) return
@@ -47,7 +52,12 @@ export function Nav({ home = true }: { home?: boolean }) {
   const href = (anchor: string) => (home ? `#${anchor}` : `/#${anchor}`)
 
   return (
-    <header className={s.nav} data-stuck={stuck || undefined} data-open={open || undefined}>
+    <header
+      className={s.nav}
+      data-stuck={stuck || undefined}
+      data-open={open || undefined}
+      data-docked={docked || undefined}
+    >
       <Link className={s.brand} href={home ? "#top" : "/"} data-cursor aria-label={`${profile.name}, back to top`}>
         <LiveMark size={28} />
         <b>{profile.name}</b>

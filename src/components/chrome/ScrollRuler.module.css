@@ -1,0 +1,65 @@
+.ruler {
+  position: fixed;
+  z-index: 60;
+  top: 14px;
+  left: 50%;
+  width: 260px;
+  height: 34px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+.strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  will-change: transform;
+}
+.mark {
+  position: absolute;
+  top: 0;
+}
+.mark i {
+  position: absolute;
+  top: 2px;
+  width: 1px;
+  height: 7px;
+  background: var(--steel);
+}
+.mark i[data-major] {
+  height: 12px;
+  background: var(--silver);
+}
+.mark span {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.needle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 16px;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+/* the top bar's links sit where the ruler would on smaller screens */
+@media (max-width: 1180px) {
+  .ruler {
+    display: none;
+  }
+}
+:global(html.is-loading) .ruler {
+  opacity: 0;
+}

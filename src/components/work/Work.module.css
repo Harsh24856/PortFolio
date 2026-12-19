@@ -34,7 +34,7 @@
   position: absolute;
   z-index: 2;
   right: var(--pad);
-  bottom: clamp(88px, 14vh, 140px);
+  bottom: clamp(120px, 17vh, 170px);
   width: min(320px, 40vw);
   text-align: right;
   opacity: 0;
@@ -67,7 +67,7 @@
   z-index: 2;
   left: calc(var(--pad) + var(--rail-w));
   right: var(--pad);
-  bottom: 28px;
+  bottom: 84px; /* clear of the bottom dock */
 }
 .index ul {
   display: flex;

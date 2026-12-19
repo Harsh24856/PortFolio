@@ -1,0 +1,47 @@
+.track {
+  position: relative;
+  z-index: 10;
+  height: 280svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--pad) 0 calc(var(--pad) + var(--rail-w));
+  pointer-events: none;
+}
+.phrase {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(40px, 7.4vw, 124px);
+  line-height: 0.98;
+  font-variation-settings: "wdth" 120;
+  color: var(--white);
+  text-shadow: var(--lum), 0 2px 40px rgb(var(--void-rgb) / 0.9);
+}
+.line {
+  display: block;
+}
+.word {
+  display: inline-block;
+  margin: 0 0.12em;
+  will-change: transform, opacity, filter;
+}
+/* the third and fifth lines carry the signal colour */
+.line:nth-child(4) .word:last-child,
+.line:nth-child(5) .word:nth-child(4),
+.line:nth-child(5) .word:nth-child(3) {
+  color: var(--signal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+    padding-block: 120px;
+  }
+}
