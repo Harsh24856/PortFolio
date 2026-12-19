@@ -59,8 +59,13 @@
   border: 1px solid var(--line);
   background: var(--void);
 }
+.plate {
+  background: radial-gradient(50% 70% at 50% 50%, rgba(59, 102, 255, 0.18), transparent 70%), var(--void);
+}
+/* the poster is portrait: shown whole, standing in the frame */
 .plate img {
-  object-fit: cover;
+  object-fit: contain;
+  padding: clamp(16px, 3vw, 40px) 0;
 }
 
 .body {
