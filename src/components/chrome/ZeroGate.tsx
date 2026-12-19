@@ -1,7 +1,11 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
+import type { PenAim } from "./GatePen"
 import s from "./ZeroGate.module.css"
+
+const GatePen = dynamic(() => import("./GatePen"), { ssr: false })
 
 /* The way in: draw a zero. Press, hold and draw a loop anywhere with the
    white pen; your stroke is drawn as a line of light. Letting go before the
@@ -32,7 +36,7 @@ function closed(pts: Pt[], turn: number) {
 
 export function ZeroGate({ onEnter }: { onEnter: () => void }) {
   const enter = useRef<HTMLButtonElement>(null)
-  const pen = useRef<HTMLDivElement>(null)
+  const aim = useRef<PenAim>({ x: 0, y: 0, down: false, on: false })
   const [path, setPath] = useState("")
   const [done, setDone] = useState<Pt | null>(null)
   const st = useRef({ pts: [] as Pt[], turn: 0, head: NaN, down: false, done: false })
@@ -51,10 +55,8 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
   }
 
   const movePen = (e: React.PointerEvent) => {
-    const p = pen.current
-    if (!p) return
-    p.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
-    p.dataset.on = e.pointerType === "mouse" || st.current.down ? "1" : ""
+    const down = st.current.down
+    aim.current = { x: e.clientX, y: e.clientY, down, on: e.pointerType === "mouse" || down }
   }
 
   const add = (e: React.PointerEvent) => {
@@ -86,6 +88,7 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
   const lift = () => {
     const g = st.current
     g.down = false
+    aim.current = { ...aim.current, down: false }
     if (g.done) return
     /* let go too soon: the stroke is wiped and you start again */
     g.pts = []
@@ -112,9 +115,7 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
       }}
       onPointerUp={lift}
       onPointerCancel={lift}
-      onPointerLeave={(e) => {
-        if (pen.current && e.pointerType === "mouse") pen.current.dataset.on = ""
-      }}
+      onPointerLeave={() => (aim.current = { ...aim.current, on: false })}
     >
       <svg className={s.stroke} aria-hidden="true">
         <path d={path} className={s.glow} />
@@ -124,12 +125,7 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
         Hold and draw a zero
       </p>
       <div className={s.burst} style={done ? { left: done.x, top: done.y } : undefined} aria-hidden="true" />
-      <div ref={pen} className={s.pen} aria-hidden="true">
-        <svg viewBox="0 0 16 42" width="22" height="58">
-          <path d="M8 41 L3 31 L3 6 Q3 1 8 1 Q13 1 13 6 L13 31 Z" />
-          <path d="M3 31 L13 31" className={s.band} />
-        </svg>
-      </div>
+      {!done && <GatePen aim={() => aim.current} />}
       <button ref={enter} type="button" className={s.enter} onClick={() => finish()} data-cursor>
         Enter
         <span className="sr-only"> the site, or hold and draw a zero</span>
