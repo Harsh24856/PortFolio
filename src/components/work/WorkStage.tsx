@@ -152,7 +152,7 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
             <>
               <p className="tag">{f.status ?? `${f.kind} · ${f.year}`}</p>
               <p className={s.capName}>{f.name}</p>
-              <p className={s.capKind}>Click a poster to open it</p>
+              <p className={s.capKind}>Open the poster to read more</p>
             </>
           )}
         </div>

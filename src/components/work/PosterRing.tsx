@@ -165,6 +165,9 @@ function Posters({ posters, progress, opened, onFront, onOpen }: Omit<Props, "on
     /* on a portrait screen the ring may run past the edges: it turns, so the
        front stays in view and the posters stay readable */
     const scale = Math.min(1, viewport.width / 7)
+    /* on a portrait screen the front of the tilted ring sits low, behind the
+       project index: raise the whole ring */
+    const raise = viewport.width < viewport.height ? viewport.height * 0.09 : 0
 
     /* the opened poster: where it lands, in front of the camera (z 11) */
     const want = opened()
@@ -217,6 +220,7 @@ function Posters({ posters, progress, opened, onFront, onOpen }: Omit<Props, "on
         m.position.lerp(c.p, unroll)
         m.quaternion.slerp(c.q, unroll)
       }
+      m.position.y += raise
 
       /* the hovered poster lifts toward you */
       const target = hover.current === i && s.openIdx < 0 ? 1 : 0

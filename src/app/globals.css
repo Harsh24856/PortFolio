@@ -307,7 +307,9 @@ figure {
 html.is-loading,
 html.is-loading body,
 html.nav-open,
-html.nav-open body {
+html.nav-open body,
+html.work-open,
+html.work-open body {
   overflow: hidden;
 }
 

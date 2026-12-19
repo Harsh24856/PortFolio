@@ -48,14 +48,20 @@ export function FooterForm() {
       aim.current = { x: x * 2 - 1, y: 1 - y * 2, in: x >= 0 && x <= 1 && y >= 0 && y <= 1 }
     }
     const leave = () => (aim.current = { ...aim.current, in: false })
+    /* a finger bends the key only while it is down */
+    const up = (e: PointerEvent) => e.pointerType !== "mouse" && leave()
     foot.addEventListener("pointermove", move)
     foot.addEventListener("pointerdown", move)
     foot.addEventListener("pointerleave", leave)
+    foot.addEventListener("pointerup", up)
+    foot.addEventListener("pointercancel", leave)
     return () => {
       io.disconnect()
       foot.removeEventListener("pointermove", move)
       foot.removeEventListener("pointerdown", move)
       foot.removeEventListener("pointerleave", leave)
+      foot.removeEventListener("pointerup", up)
+      foot.removeEventListener("pointercancel", leave)
     }
   }, [])
 

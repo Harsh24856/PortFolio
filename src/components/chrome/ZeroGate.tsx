@@ -85,10 +85,11 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
     }
   }
 
-  const lift = () => {
+  const lift = (e: React.PointerEvent) => {
     const g = st.current
     g.down = false
-    aim.current = { ...aim.current, down: false }
+    /* a finger lifted takes the pen with it; a mouse keeps it */
+    aim.current = { ...aim.current, down: false, on: e.pointerType === "mouse" }
     if (g.done) return
     /* let go too soon: the stroke is wiped and you start again */
     g.pts = []
@@ -110,7 +111,11 @@ export function ZeroGate({ onEnter }: { onEnter: () => void }) {
         if ((e.target as HTMLElement).closest("button")) return
         e.preventDefault()
         window.getSelection()?.removeAllRanges()
-        e.currentTarget.setPointerCapture(e.pointerId)
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId)
+        } catch {
+          /* not capturable (already gone): drawing still works without it */
+        }
         st.current.down = true
         movePen(e)
         add(e)

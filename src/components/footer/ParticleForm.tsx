@@ -40,18 +40,20 @@ const vert = /* glsl */ `
   uniform float uSize;
   uniform vec2 uMouse;
   uniform float uHover;
+  uniform float uScale;
   varying float vGlow;
   void main() {
     vec3 p = position;
     p += 0.02 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     vec2 dm = mv.xy - uMouse;
-    float d = length(dm);
+    /* the dent is sized to the key, which shrinks on narrow screens */
+    float d = length(dm) / uScale;
     float f = exp(-d * d * 3.2) * uHover;
     vec2 dir = dm / max(d, 0.001);
-    mv.xy += dir * f * (0.45 + 0.3 * aSeed);
-    mv.z += f * 0.8;
-    mv.xyz += 0.09 * uHover * sin(d * 6.0 - uTime * 5.0 + aSeed) * exp(-d * 0.9) * vec3(dir, 1.0);
+    mv.xy += dir * f * (0.45 + 0.3 * aSeed) * uScale;
+    mv.z += f * 0.8 * uScale;
+    mv.xyz += 0.09 * uScale * uHover * sin(d * 6.0 - uTime * 5.0 + aSeed) * exp(-d * 0.9) * vec3(dir, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * (0.6 + aSeed * 0.8) / -mv.z;
     vGlow = smoothstep(-8.0, -4.6, mv.z) + f * 0.8;
@@ -83,6 +85,7 @@ function makeCloud() {
       uSize: { value: 17 * Math.min(2, window.devicePixelRatio) },
       uMouse: { value: new THREE.Vector2() },
       uHover: { value: 0 },
+      uScale: { value: 1 },
     },
     transparent: true,
     depthWrite: false,
@@ -129,6 +132,7 @@ function Cloud({ aim }: { aim: () => Aim }) {
 
     const u = (pt.material as THREE.ShaderMaterial).uniforms
     u.uTime.value = clock.elapsedTime
+    u.uScale.value = g.scale.x
     /* the dent follows the cursor with a little lag, and eases in and out */
     const mx = (pointer.x * viewport.width) / 2
     const my = (pointer.y * viewport.height) / 2

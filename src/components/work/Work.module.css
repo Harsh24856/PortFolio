@@ -163,12 +163,10 @@ a.tile:focus-visible span {
   .head {
     right: var(--pad);
   }
+  /* on a phone the ring needs the room; the index below marks the poster
+     facing you instead */
   .caption {
-    left: var(--pad);
-    right: var(--pad);
-    width: auto;
-    text-align: left;
-    bottom: 210px; /* above the wrapped project index */
+    display: none;
   }
   .track[data-still] .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

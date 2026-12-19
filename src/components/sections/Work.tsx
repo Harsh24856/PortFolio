@@ -37,7 +37,7 @@ export function Work() {
             </p>
             <Heading id="work-h" lines={["Selected *work.*"]} />
             <p className="body on-scene" data-reveal-fade>
-              Four products built end to end, and four AI projects in the lab. Scroll to turn the ring; click a poster to
+              Four products built end to end, and four AI projects in the lab. Scroll to turn the ring; tap a poster to
               open it here.
             </p>
           </header>

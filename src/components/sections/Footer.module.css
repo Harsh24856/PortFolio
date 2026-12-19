@@ -38,6 +38,9 @@
   position: absolute;
   inset: 0 0 24% 0;
   cursor: crosshair;
+  /* on touch, an up-and-down drag still scrolls the page; a sideways drag
+     is the finger bending the key */
+  touch-action: pan-y;
 }
 .grid {
   display: grid;
