@@ -95,6 +95,7 @@ function Posters({
           new THREE.ShaderMaterial({
             vertexShader: vert,
             fragmentShader: frag,
+            side: THREE.DoubleSide,
             uniforms: { map: { value: map }, uShift: { value: 0 }, uLight: { value: 1 }, uLift: { value: 0 } },
           }),
       ),
@@ -118,7 +119,7 @@ function Posters({
       b: { p: new THREE.Vector3(), q: new THREE.Quaternion() } as Pose,
       c: { p: new THREE.Vector3(), q: new THREE.Quaternion() } as Pose,
       e: new THREE.Euler(),
-      tilt: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.14, 0, 0.05)),
+      tilt: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3, 0, 0.06)),
       wall: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.55, 0.2, -0.32)),
       v: new THREE.Vector3(),
     }),
@@ -187,7 +188,7 @@ function Posters({
         bestZ = b.p.z
         best = i
       }
-      const u = mats[i].uniforms
+      const u = (m.material as THREE.ShaderMaterial).uniforms
       u.uShift.value = Math.min(0.03, Math.abs(s.vel) * 0.012)
       u.uLight.value = 0.55 + 0.3 * (1 - onRing) + 0.45 * facing + 0.25 * s.lift[i]
       u.uLift.value = s.lift[i] + facing * 0.4

@@ -93,6 +93,17 @@ Reference: the owner shared premotio.com. We take the idea of its scroll sequenc
 - Retired: `ClothCard.tsx` and `src/engine/cloth.ts`.
 - **Done when:** the four stages run at 60 fps on a mid laptop, scrolling back reverses cleanly, every shipped project opens from the ring and from the link list, and the fallback grid works with WebGL off.
 
+### Phase 4c — Draw-a-zero entry and a cinematic scroll (1½ days)
+Reference: the owner shared why.zero.university. As with the ring, we take the ideas, not code or assets.
+
+- **Draw a zero to enter.** When the scene has loaded, the preloader becomes a gate: a faint ring with "Draw a zero" in mono. Tracing a circle with the pointer (or a finger) fills the ring along the path you draw; a full loop, closed within a forgiving tolerance, sets off a burst of blue-white light from the centre, the liquid mark flares, and the overlay lifts into the existing intro (the board types H-A-R-S-H). The zero is also chapter 00, so the gate reads as booting the board.
+  - Always escapable: a visible "Enter" button (focusable, Enter key works), skipped for reduced motion, for `?shot`, on return visits in the same session, and when the scene fails to load. No JavaScript means no gate.
+  - `src/components/chrome/ZeroGate.tsx`: pointer path to angle sweep (sum of signed angle steps around the ring centre; done at ±2π with the radius staying inside a band), an SVG ring whose stroke fills with the sweep, GSAP for the burst.
+- **Scroll ruler.** A thin tick ruler fixed at the top centre that slides with scroll and reads out where you are, from `00 INDEX` to `05 CONTACT`, the way the reference counts down its years.
+- **Phrase sequence.** Between the hero and About, a short pinned passage where one sentence assembles word by word out of depth as you scroll ("I build / the interface, / the API, / the database / and the models on top."), large and lit, with the keyboard turning behind. Words are real text (one heading), animated with GSAP ScrollTrigger scrub.
+- **Bottom dock.** Past the hero, the top bar's "Get in touch" moves into a glass pill docked at the bottom centre with the menu button beside it, and a small toast above it on first appearance ("Freelancing since 2024 · Start a project").
+- **Done when:** the gate can be passed by drawing, by mouse click on Enter and by keyboard alone; the ruler and dock never cover content on a 390 px screen; the phrase scrubs both ways without jumps.
+
 ### Phase 5 — Contact signal mesh (½ day)
 - Vanta `NET` (or the phase 0 fallback) behind the contact form: signal-blue points, few lines, mouse pull.
 - It pulses once when a message sends (hooks onto the existing Enter-wave event on the bus).
@@ -118,7 +129,7 @@ Reference: the owner shared premotio.com. We take the idea of its scroll sequenc
 - Playwright screenshots of every chapter at 390, 768 and 1440 widths.
 - **Done when:** scores are no worse than the baseline and every chapter has a screenshot.
 
-Rough total: about 10 working days.
+Rough total: about 11½ working days.
 
 ## Four AI projects to build next
 

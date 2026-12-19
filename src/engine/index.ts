@@ -131,6 +131,8 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   const rig = makeRig()
   let ready = false
   let paused = document.documentElement.classList.contains("motion-paused")
+  /* a section covering the screen (the poster ring) holds the scene */
+  let held = false
   let explodeTo = 0
   let group = -1
   let intro0 = 0
@@ -254,6 +256,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     on("scene:assembly", ({ e }) => (explodeTo = sat(e))),
     on("scene:group", ({ index }) => (group = index)),
     on("scene:pause", ({ paused: p }) => (paused = p)),
+    on("scene:hold", ({ held: h }) => (held = h)),
     on("scene:pulse", () => {
       /* a wave out from Enter: every key goes down in turn by distance */
       const src = keyCenter(KEYS[keyIndex.get("Enter") ?? 0])
@@ -272,6 +275,11 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   let cutAt = 0
   function frame(now: number) {
     if (!running) return
+    if (held && ready) {
+      tPrev = now
+      raf = requestAnimationFrame(frame)
+      return
+    }
     const raw = (now - tPrev) / 1000 || 0
     const dt = Math.min(raw, 0.05)
     tPrev = now

@@ -1,0 +1,177 @@
+.work {
+  position: relative;
+}
+/* the stage pins for the length of the track; the ring's timeline runs
+   over that scroll */
+.track {
+  position: relative;
+  height: 460svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 55%, rgba(59, 102, 255, 0.14), transparent 70%),
+    var(--void);
+}
+.head {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--nav-h) + 24px);
+  left: calc(var(--pad) + var(--rail-w));
+  max-width: 34rem;
+  pointer-events: none;
+}
+.head :global(.body) {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* the poster facing you, named beside the ring */
+.caption {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  bottom: clamp(88px, 14vh, 140px);
+  width: min(320px, 40vw);
+  text-align: right;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.caption[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.capName {
+  margin-top: 8px;
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-weight: 400;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-shadow: var(--lum);
+}
+.capKind {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--signal);
+}
+
+/* every project as a plain link, along the foot of the stage */
+.index {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--pad) + var(--rail-w));
+  right: var(--pad);
+  bottom: 28px;
+}
+.index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.index a,
+.index li > span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--steel);
+  transition: color 0.3s var(--ease);
+}
+.index .num {
+  color: var(--signal);
+  font-size: 11px;
+}
+.index em {
+  font-style: normal;
+  color: var(--steel);
+  opacity: 0.7;
+  margin-left: 4px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.index li > span em {
+  display: none;
+}
+.index a:hover,
+.index a:focus-visible,
+.index [data-on] {
+  color: var(--white);
+}
+
+/* the stand-in: posters as a grid, for no WebGL and reduced motion */
+.grid {
+  display: none;
+}
+.track[data-still] {
+  height: auto;
+}
+.track[data-still] .stage {
+  position: relative;
+  height: auto;
+  padding: clamp(96px, 16vh, 180px) var(--pad) 40px calc(var(--pad) + var(--rail-w));
+  background: none;
+}
+.track[data-still] .head {
+  position: static;
+}
+.track[data-still] .caption,
+.track[data-still] .index {
+  display: none;
+}
+.track[data-still] .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  margin: 0;
+  padding: 0 var(--pad) clamp(96px, 16vh, 180px) calc(var(--pad) + var(--rail-w));
+  list-style: none;
+}
+.tile {
+  display: block;
+  color: var(--white);
+}
+.tile img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.tile span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--silver);
+}
+a.tile:hover span,
+a.tile:focus-visible span {
+  color: var(--white);
+}
+
+@media (max-width: 860px) {
+  .head {
+    right: var(--pad);
+  }
+  .caption {
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    text-align: left;
+    bottom: 96px;
+  }
+  .track[data-still] .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
