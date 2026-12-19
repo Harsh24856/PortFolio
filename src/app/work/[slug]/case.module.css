@@ -57,10 +57,15 @@
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #000;
+  background: var(--void);
 }
+.plate {
+  background: radial-gradient(50% 70% at 50% 50%, rgba(59, 102, 255, 0.18), transparent 70%), var(--void);
+}
+/* the poster is portrait: shown whole, standing in the frame */
 .plate img {
-  object-fit: cover;
+  object-fit: contain;
+  padding: clamp(16px, 3vw, 40px) 0;
 }
 
 .body {
@@ -117,7 +122,7 @@
   padding: clamp(16px, 3vw, 40px);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgb(var(--void-rgb) / 0.8);
   background-image:
     linear-gradient(rgba(122, 167, 255, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(122, 167, 255, 0.06) 1px, transparent 1px);

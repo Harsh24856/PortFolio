@@ -14,7 +14,7 @@ export function Hero() {
             <span style={{ "--i": 0 } as React.CSSProperties}>Full-stack and generative AI,</span>
           </span>
           <span className="mask-line">
-            <span style={{ "--i": 1 } as React.CSSProperties}>built end to end.</span>
+            <span style={{ "--i": 1 } as React.CSSProperties}>built <em>end to end.</em></span>
           </span>
         </h1>
       </div>

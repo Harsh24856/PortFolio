@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { PlateLens } from "@/components/work/PlateLens"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ViewTransition } from "react"
@@ -79,9 +80,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </header>
 
           <ViewTransition name={`plate-${p.slug}`}>
-            <figure className={s.plate}>
+            <PlateLens className={s.plate}>
               <Image src={p.image} alt={p.imageAlt} fill priority sizes="(max-width: 1200px) 94vw, 1180px" />
-            </figure>
+            </PlateLens>
           </ViewTransition>
 
           <div className={s.body}>

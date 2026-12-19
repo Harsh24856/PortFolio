@@ -10,7 +10,7 @@
   stroke-opacity: 0.7;
 }
 .via {
-  fill: #000;
+  fill: var(--void);
   stroke: var(--signal);
   stroke-width: 1.25;
 }
@@ -24,7 +24,7 @@
   fill: var(--silver);
 }
 .box {
-  fill: rgba(0, 0, 0, 0.88);
+  fill: rgb(var(--void-rgb) / 0.88);
   stroke: var(--white);
   stroke-width: 1;
   stroke-opacity: 0.55;

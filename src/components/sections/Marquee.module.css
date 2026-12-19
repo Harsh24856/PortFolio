@@ -1,0 +1,47 @@
+.band {
+  position: relative;
+  z-index: 10;
+  padding: clamp(48px, 10vh, 120px) 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: rotate(-3deg);
+}
+.row {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+.set {
+  display: flex;
+  align-items: center;
+}
+.set > span {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(52px, 9vw, 148px);
+  line-height: 1.05;
+  font-weight: 400;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  text-shadow: var(--lum);
+}
+.row + .row .set > span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 248, 255, 0.55);
+  text-shadow: none;
+}
+.row + .row .set > :global(.serif) {
+  color: var(--signal);
+  -webkit-text-stroke: 0;
+}
+.dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin: 0 0.45em;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 18px var(--signal);
+}

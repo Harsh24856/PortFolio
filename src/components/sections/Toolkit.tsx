@@ -13,7 +13,7 @@ export function Toolkit() {
           <p className="eyebrow on-scene" data-reveal-fade>
             <span>02</span> Toolkit
           </p>
-          <Heading id="tools-h" lines={["The tools", "I reach for."]} />
+          <Heading id="tools-h" lines={["The tools", "I *reach for.*"]} />
           <p className="body on-scene" data-reveal-fade>
             Everything I build with, grouped by where it sits in the stack. Choose a group, or keep scrolling, and its
             tools light up on the board below.

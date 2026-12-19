@@ -17,6 +17,8 @@ export type BusEvents = {
   "scene:group": { index: number }
   /** the reader paused or resumed the scene's ambient motion */
   "scene:pause": { paused: boolean }
+  /** a full-screen section has taken over: stop drawing until released */
+  "scene:hold": { held: boolean }
   /** a message was sent: a wave runs out across the keys from Enter */
   "scene:pulse": Record<string, never>
 }

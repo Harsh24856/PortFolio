@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next"
-import { Archivo, B612_Mono } from "next/font/google"
+import { Archivo, B612_Mono, Instrument_Serif } from "next/font/google"
 import { bootScript } from "@/lib/boot"
 import { profile, siteUrl } from "@/content/profile"
+import "lenis/dist/lenis.css"
 import "./globals.css"
 
 const archivo = Archivo({
@@ -15,6 +16,15 @@ const b612 = B612_Mono({
   subsets: ["latin"],
   weight: ["400", "700"],
   variable: "--font-b612",
+  display: "swap",
+})
+
+/* the serif italic that sets one or two words of each heading apart */
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic", "normal"],
+  variable: "--font-instrument",
   display: "swap",
 })
 
@@ -38,13 +48,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#05070d",
   colorScheme: "dark",
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${b612.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${b612.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* runs before first paint; the root layout never re-mounts, so this
             is only ever rendered by the server */}

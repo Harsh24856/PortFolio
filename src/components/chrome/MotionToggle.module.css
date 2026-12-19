@@ -30,7 +30,7 @@
   color: var(--white);
   opacity: 0;
   pointer-events: none;
-  text-shadow: 0 1px 14px #000;
+  text-shadow: 0 1px 14px var(--void);
   transition: opacity 0.3s var(--ease);
 }
 .toggle:hover .tip,

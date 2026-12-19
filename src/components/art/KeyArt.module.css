@@ -1,0 +1,84 @@
+.art {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  background: var(--void);
+}
+.layer {
+  position: absolute !important;
+  inset: 0;
+}
+/* a survey grid with a crosshair at every crossing, after the reference */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(245, 248, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 248, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(245, 248, 255, 0.45) 1.2px, transparent 1.6px);
+  background-size: 12.5% 16.666%, 12.5% 16.666%, 12.5% 16.666%;
+  background-position: center, center, calc(50% + 6.25%) calc(50% + 8.333%);
+  -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 40%, transparent);
+  mask-image: radial-gradient(80% 80% at 50% 50%, #000 40%, transparent);
+}
+.emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -38%);
+  filter: drop-shadow(0 18px 40px rgb(var(--void-rgb) / 0.55));
+}
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 2.1cqw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 248, 255, 0.78);
+  text-shadow: var(--lum);
+}
+.label::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.8em;
+  background: var(--signal);
+  vertical-align: 0.1em;
+}
+.title {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  margin: 0;
+}
+.title span {
+  display: block;
+  margin-bottom: 2.2cqw;
+  font-family: var(--font-mono);
+  font-size: 2.2cqw;
+  letter-spacing: 0.2em;
+  color: var(--signal);
+}
+.title p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15cqw;
+  font-weight: 420;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  color: var(--white);
+  text-shadow: var(--lum);
+  text-wrap: balance;
+}

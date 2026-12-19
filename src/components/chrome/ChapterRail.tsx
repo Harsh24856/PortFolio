@@ -8,7 +8,6 @@ const STOPS = [
   { id: "about", label: "About" },
   { id: "toolkit", label: "Toolkit" },
   { id: "work", label: "Work" },
-  { id: "datasheets", label: "Datasheets" },
   { id: "contact", label: "Contact" },
 ]
 

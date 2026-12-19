@@ -15,7 +15,6 @@ export const chapters = [
   { id: "about", label: "About", note: "Who I am and what I am good at." },
   { id: "toolkit", label: "Toolkit", note: "Every tool I reach for." },
   { id: "work", label: "Work", note: "Four products, built end to end." },
-  { id: "datasheets", label: "Datasheets", note: "How each one is wired." },
   { id: "contact", label: "Contact", note: "Send a note about what you are building." },
 ] as const
 

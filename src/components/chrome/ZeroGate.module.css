@@ -1,0 +1,112 @@
+.gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: none;
+  /* drawing must not select the label or anything under it */
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* the stroke you draw: a white core with a soft blue-white bloom, wide
+   enough to read as a line of light */
+.stroke {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+.stroke path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glow {
+  stroke: rgba(190, 212, 255, 0.55);
+  stroke-width: 26;
+  filter: blur(9px);
+}
+.core {
+  stroke: #fff;
+  stroke-width: 9;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 16px rgba(143, 180, 255, 0.8));
+}
+.label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--lum);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+.enter {
+  position: absolute;
+  bottom: clamp(32px, 9vh, 80px);
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.enter:hover,
+.enter:focus-visible {
+  color: var(--white);
+  border-color: var(--white);
+}
+/* a full loop: the ring flares out and a burst of light fills the frame */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, rgba(190, 210, 255, 0.9) 30%, rgba(59, 102, 255, 0.35) 60%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+.gate[data-done] .burst {
+  animation: burst 0.9s var(--ease-out) forwards;
+}
+.gate[data-done] .stroke {
+  opacity: 0;
+}
+.gate[data-drawing] .label {
+  opacity: 0.35;
+}
+.gate[data-done] .label,
+.gate[data-done] .enter {
+  opacity: 0;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(60);
+  }
+}
+
+/* the Enter button keeps an ordinary pointer */
+.enter {
+  cursor: pointer;
+}

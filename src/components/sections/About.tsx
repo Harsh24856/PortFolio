@@ -12,7 +12,7 @@ export function About() {
         <p className="eyebrow on-scene" data-reveal-fade>
           <span>01</span> About
         </p>
-        <Heading id="about-h" lines={["Interface to", "infrastructure."]} />
+        <Heading id="about-h" lines={["Interface to", "*infrastructure.*"]} />
         <p className="body on-scene" data-reveal-fade>
           I&apos;m Harsh, a software engineer studying Computer Science at Punjab Engineering College, Chandigarh. Since
           2024 I&apos;ve freelanced for early-stage startups across healthtech, SaaS and analytics: I sit with founders,

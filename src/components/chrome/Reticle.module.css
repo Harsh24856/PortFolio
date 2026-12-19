@@ -70,3 +70,7 @@
 .reticle[data-lock="1"] b {
   opacity: 0;
 }
+/* the zero gate draws its own pen */
+:global(html.gating) .reticle {
+  display: none;
+}

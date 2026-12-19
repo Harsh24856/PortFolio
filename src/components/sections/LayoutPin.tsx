@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import { emit } from "@/lib/bus"
 import { usePinProgress } from "@/lib/pin"
+import { scrollToY } from "@/lib/scroll"
 import { toolGroups } from "@/content/toolkit"
 import s from "./Toolkit.module.css"
 
 const N = toolGroups.length
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /* The pinned stretch of the toolkit chapter: one step of scroll per group.
    The tabs and the scroll are one control: choosing a tab scrolls to its
@@ -29,7 +29,7 @@ export function LayoutPin({ head }: { head: ReactNode }) {
     /* land in the middle of the group's step */
     const top = el.getBoundingClientRect().top + window.scrollY
     const span = el.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + span * ((i + 0.5) / N), behavior: reduced() ? "auto" : "smooth" })
+    scrollToY(top + span * ((i + 0.5) / N))
   }
   const onKey = (e: KeyboardEvent) => {
     const k = e.key

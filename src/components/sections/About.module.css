@@ -20,7 +20,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.72) 34%, rgba(0, 0, 0, 0.3) 46%, transparent 58%);
+  background: linear-gradient(90deg, rgb(var(--void-rgb) / 0.88) 0%, rgb(var(--void-rgb) / 0.72) 34%, rgb(var(--void-rgb) / 0.3) 46%, transparent 58%);
 }
 .copy {
   grid-column: 1;
@@ -186,7 +186,7 @@
     overflow: visible;
   }
   .pin::before {
-    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.66) 10%, rgba(0, 0, 0, 0.66) 90%, transparent);
+    background: linear-gradient(180deg, transparent, rgb(var(--void-rgb) / 0.66) 10%, rgb(var(--void-rgb) / 0.66) 90%, transparent);
   }
   .copy,
   .specs {

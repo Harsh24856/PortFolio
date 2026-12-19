@@ -8,7 +8,7 @@ import { canvas2d } from "./util"
    blurred in the green; the blur is read as a height field, so the letters
    get bevelled edges that catch a light which follows the pointer. */
 
-export const WORDS = ["HARSH", "ABOUT", "TOOLKIT", "WORK", "SHEETS", "CONTACT", "SEHRA"] as const
+export const WORDS = ["HARSH", "ABOUT", "TOOLKIT", "WORK", "CONTACT", "SEHRA"] as const
 const ROW = 292
 const ATLAS_W = 2048
 
@@ -92,7 +92,7 @@ void main(){
   float face = smoothstep(0.015, 0.05, d);
   float bevel = smoothstep(0.12, 0.03, d) * face;
   float tone = 0.85 + hash(hc.zw) * 0.3;
-  vec3 col = vec3(0.012, 0.013, 0.016) * tone * face;
+  vec3 col = vec3(0.011, 0.015, 0.03) * tone * face;
   col += vec3(0.03, 0.033, 0.04) * bevel * clamp(hc.y * 2.2, 0.0, 1.0);
   col *= 1.0 - bevel * clamp(-hc.y * 2.2, 0.0, 1.0) * 0.7;
 
