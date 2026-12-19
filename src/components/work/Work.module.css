@@ -81,8 +81,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.index a,
-.index li > span {
+.index button {
   display: inline-flex;
   gap: 8px;
   align-items: baseline;
@@ -104,8 +103,8 @@
 .index li > span em {
   display: none;
 }
-.index a:hover,
-.index a:focus-visible,
+.index button:hover,
+.index button:focus-visible,
 .index [data-on] {
   color: var(--white);
 }
@@ -174,4 +173,13 @@ a.tile:focus-visible span {
   .track[data-still] .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* a project is open: the stage's own words step back */
+.track[data-open] .head,
+.track[data-open] .index,
+.track[data-open] .caption {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
 }

@@ -11,7 +11,9 @@ import * as THREE from "three"
      0.40–0.80  scrolling turns the ring; the poster facing you is lit
      0.80–0.96  the ring unrolls into a tilted wall that drifts sideways
    Every pose is a pure function of progress and time, so scrolling back
-   plays it all in reverse. */
+   plays it all in reverse. A poster that is opened leaves its place and
+   flies to the front, rippling like a handkerchief on the way, and the
+   rest of the ring dims behind it. */
 
 export type Poster = { slug: string; image: string; href?: string }
 
@@ -30,11 +32,21 @@ const rand = (i: number, k: number) => {
   return x - Math.floor(x)
 }
 
+/* the cloth: a travelling ripple whose strength peaks mid-flight, more at
+   the free edge than at the edge being "held" */
 const vert = /* glsl */ `
+uniform float uWave;
+uniform float uTime;
 varying vec2 vUv;
 void main() {
   vUv = uv;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vec3 p = position;
+  float free = 0.25 + uv.x * 0.75;
+  float k = uv.x * 6.0 + (1.0 - uv.y) * 3.5;
+  p.z += sin(k - uTime * 9.0) * 0.16 * uWave * free;
+  p.y += sin(uv.x * 4.0 - uTime * 7.0) * 0.035 * uWave * free;
+  p.x -= (1.0 - cos(uv.y * 3.1416)) * 0.05 * uWave;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }`
 
 /* the poster, with its red and blue split sideways in proportion to scroll
@@ -63,17 +75,19 @@ void main() {
 
 type Pose = { p: THREE.Vector3; q: THREE.Quaternion }
 
-function Posters({
-  posters,
-  progress,
-  onFront,
-  onOpen,
-}: {
+type Props = {
   posters: Poster[]
   progress: () => number
+  /** the poster opened, or -1 */
+  opened: () => number
   onFront: (i: number) => void
   onOpen: (i: number) => void
-}) {
+  onClose: () => void
+}
+
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+
+function Posters({ posters, progress, opened, onFront, onOpen }: Omit<Props, "onClose">) {
   const textures = useLoader(
     THREE.TextureLoader,
     posters.map((p) => p.image),
@@ -85,7 +99,7 @@ function Posters({
   const n = posters.length
   const meshes = useRef<(THREE.Mesh | null)[]>([])
   const hover = useRef(-1)
-  const state = useRef({ last: 0, vel: 0, front: -1, lift: new Float32Array(n) })
+  const state = useRef({ last: 0, vel: 0, front: -1, lift: new Float32Array(n), open: 0, openIdx: -1 })
   const { viewport } = useThree()
 
   const mats = useMemo(
@@ -96,7 +110,14 @@ function Posters({
             vertexShader: vert,
             fragmentShader: frag,
             side: THREE.DoubleSide,
-            uniforms: { map: { value: map }, uShift: { value: 0 }, uLight: { value: 1 }, uLift: { value: 0 } },
+            uniforms: {
+              map: { value: map },
+              uShift: { value: 0 },
+              uLight: { value: 1 },
+              uLift: { value: 0 },
+              uWave: { value: 0 },
+              uTime: { value: 0 },
+            },
           }),
       ),
     [textures],
@@ -120,6 +141,9 @@ function Posters({
       c: { p: new THREE.Vector3(), q: new THREE.Quaternion() } as Pose,
       e: new THREE.Euler(),
       tilt: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3, 0, 0.06)),
+      front: new THREE.Quaternion(),
+      flutter: new THREE.Quaternion(),
+      at: new THREE.Vector3(),
       wall: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.55, 0.2, -0.32)),
       v: new THREE.Vector3(),
     }),
@@ -141,6 +165,22 @@ function Posters({
     /* on a portrait screen the ring may run past the edges: it turns, so the
        front stays in view and the posters stay readable */
     const scale = Math.min(1, viewport.width / 7)
+
+    /* the opened poster: where it lands, in front of the camera (z 11) */
+    const want = opened()
+    if (want >= 0) s.openIdx = want
+    s.open += ((want >= 0 ? 1 : 0) - s.open) * Math.min(1, dt * 1.7)
+    if (want < 0 && s.open < 0.002) s.openIdx = -1
+    const o = ease(Math.min(1, s.open * 1.02))
+    const depth = 5 /* camera to landing plane */
+    const visH = 2 * depth * Math.tan((18 * Math.PI) / 180)
+    const aspect = viewport.width / viewport.height
+    const narrow = aspect < 0.9
+    tmp.at.set(narrow ? 0 : -visH * aspect * 0.22, narrow ? visH * 0.2 : 0, 11 - depth)
+    const landScale = ((narrow ? 0.34 : 0.62) * visH) / H
+    tmp.flutter.setFromEuler(tmp.e.set(0, Math.sin(o * Math.PI) * -0.9, Math.sin(o * Math.PI) * 0.35))
+    tmp.front.identity().multiply(tmp.flutter)
+
     let best = -1
     let bestZ = -Infinity
 
@@ -179,10 +219,22 @@ function Posters({
       }
 
       /* the hovered poster lifts toward you */
-      const target = hover.current === i ? 1 : 0
+      const target = hover.current === i && s.openIdx < 0 ? 1 : 0
       s.lift[i] += (target - s.lift[i]) * Math.min(1, dt * 8)
       m.translateZ(s.lift[i] * 0.5)
       m.scale.setScalar(scale * (1 + s.lift[i] * 0.06))
+
+      const isOpen = i === s.openIdx
+      const mat = m.material as THREE.ShaderMaterial
+      if (isOpen) {
+        m.position.lerp(tmp.at, o)
+        m.quaternion.slerp(tmp.front, o)
+        m.scale.setScalar(THREE.MathUtils.lerp(m.scale.x, landScale, o))
+        m.renderOrder = 10
+      } else m.renderOrder = 0
+      mat.depthTest = !(isOpen && o > 0.02)
+      mat.uniforms.uWave.value = isOpen ? Math.sin(Math.min(1, s.open) * Math.PI) * 1.2 + 0.08 * o : 0
+      mat.uniforms.uTime.value = t
 
       const onRing = g * (1 - unroll)
       const facing = onRing * Math.max(0, Math.cos(ang))
@@ -192,8 +244,9 @@ function Posters({
       }
       const u = (m.material as THREE.ShaderMaterial).uniforms
       u.uShift.value = Math.min(0.03, Math.abs(s.vel) * 0.012)
-      u.uLight.value = 0.55 + 0.3 * (1 - onRing) + 0.45 * facing + 0.25 * s.lift[i]
-      u.uLift.value = s.lift[i] + facing * 0.4
+      const dim = s.openIdx >= 0 && !isOpen ? 1 - 0.7 * o : 1
+      u.uLight.value = isOpen ? THREE.MathUtils.lerp(0.9, 1.08, o) : (0.55 + 0.3 * (1 - onRing) + 0.45 * facing + 0.25 * s.lift[i]) * dim
+      u.uLift.value = isOpen ? 0.6 * o + s.lift[i] : (s.lift[i] + facing * 0.4) * dim
     }
 
     const front = p > 0.36 && p < 0.84 ? best : -1
@@ -206,7 +259,7 @@ function Posters({
   const over = (i: number) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     hover.current = i
-    document.body.style.cursor = posters[i].href ? "pointer" : ""
+    document.body.style.cursor = "pointer"
   }
   const out = (i: number) => () => {
     if (hover.current === i) hover.current = -1
@@ -226,25 +279,24 @@ function Posters({
           onPointerOut={out(i)}
           onClick={(e) => {
             e.stopPropagation()
-            onOpen(i)
+            if (opened() < 0) onOpen(i)
           }}
         >
-          <planeGeometry args={[W, H]} />
+          <planeGeometry args={[W, H, 24, 30]} />
         </mesh>
       ))}
     </>
   )
 }
 
-export default function PosterRing(props: {
-  posters: Poster[]
-  progress: () => number
-  onFront: (i: number) => void
-  onOpen: (i: number) => void
-}) {
+/* `active` false keeps the ring mounted and its textures on the GPU, but
+   draws only on demand: the stage is built before the reader reaches it */
+export default function PosterRing({ active, onClose, ...props }: Props & { active: boolean }) {
   return (
     <Canvas
       aria-hidden="true"
+      frameloop={active ? "always" : "demand"}
+      onPointerMissed={() => props.opened() >= 0 && onClose()}
       dpr={[1, 1.75]}
       camera={{ position: [0, 0, 11], fov: 36 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

@@ -33,11 +33,11 @@ export async function startScroll(): Promise<{ stop: () => void; lenis: Lenis | 
   const tick = (t: number) => l.raf(t * 1000)
   gsap.ticker.add(tick)
 
-  /* the preloader and the open menu lock the page with overflow: hidden,
+  /* the preloader, the open menu and an open project lock the page with overflow: hidden,
      which a programmatic scroll ignores, so Lenis stops with them */
   const root = document.documentElement
   const sync = () => {
-    if (root.classList.contains("is-loading") || root.classList.contains("nav-open")) l.stop()
+    if (["is-loading", "nav-open", "work-open"].some((c) => root.classList.contains(c))) l.stop()
     else l.start()
   }
   const mo = new MutationObserver(sync)

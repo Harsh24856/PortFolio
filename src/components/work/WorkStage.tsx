@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { emit } from "@/lib/bus"
+import type { Project } from "@/content/projects"
+import { ProjectPanel } from "./ProjectPanel"
 import s from "./Work.module.css"
 
 const PosterRing = dynamic(() => import("./PosterRing"), { ssr: false })
@@ -17,21 +18,28 @@ export type WorkItem = {
   year?: string
   status?: string
   image: string
-  href?: string
+  summary: string
+  stack: string[]
+  /** shipped projects carry the whole case study */
+  project?: Project
 }
 
 const COPIES = 3
 
-/* The pinned Work stage. The ring is only mounted while the section is
-   within a screen of the viewport; while the stage holds, the keyboard
-   scene behind stops drawing. Without WebGL or with reduced motion the
-   stage collapses to a grid of the posters, which are links. */
+/* The pinned Work stage. The ring is built once the page has settled, well
+   before the reader gets here, and only draws while the section is near.
+   Opening a poster (in the ring or from the index) keeps you here: the
+   poster flies to the front and the project opens beside it. Without WebGL
+   or with reduced motion the stage is a grid of posters linking to the case
+   studies. */
 export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
-  const router = useRouter()
+  const [built, setBuilt] = useState(false)
   const [near, setNear] = useState(false)
   const [front, setFront] = useState(-1)
   const [still, setStill] = useState(true)
+  const [open, setOpen] = useState(-1)
+  const openRef = useRef(-1)
 
   const posters = useMemo(
     () => Array.from({ length: items.length * COPIES }, (_, i) => items[i % items.length]),
@@ -51,10 +59,35 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
     return () => mo.disconnect()
   }, [])
 
+  /* build the ring early: once the intro is over and the page is idle */
+  useEffect(() => {
+    if (still) return
+    const root = document.documentElement
+    let idle = 0
+    const mo = new MutationObserver(() => go())
+    const go = () => {
+      if (root.classList.contains("is-loading")) return
+      mo.disconnect()
+      idle = window.setTimeout(() => setBuilt(true), 1200)
+    }
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] })
+    go()
+    return () => {
+      mo.disconnect()
+      clearTimeout(idle)
+    }
+  }, [still])
+
   useEffect(() => {
     const el = track.current
     if (!el || still) return
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "100% 0px" })
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setNear(e.isIntersecting)
+        if (e.isIntersecting) setBuilt(true)
+      },
+      { rootMargin: "60% 0px" },
+    )
     io.observe(el)
     /* hold the keyboard scene while the stage fills the screen */
     let held = false
@@ -82,25 +115,35 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
     return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)))
   }, [])
 
-  const onOpen = useCallback(
-    (i: number) => {
-      const it = posters[i]
-      if (it?.href) router.push(it.href)
-    },
-    [posters, router],
-  )
+  const opened = useCallback(() => openRef.current, [])
+  const show = useCallback((i: number) => {
+    openRef.current = i
+    setOpen(i)
+    document.documentElement.classList.toggle("work-open", i >= 0)
+  }, [])
+  const close = useCallback(() => show(-1), [show])
+  useEffect(() => () => document.documentElement.classList.remove("work-open"), [])
 
-  const f = front >= 0 ? posters[front] : null
+  /* from the index: open the copy of that project facing you, else the first */
+  const openSlug = (slug: string) => {
+    if (front >= 0 && posters[front].slug === slug) return show(front)
+    show(items.findIndex((it) => it.slug === slug))
+  }
+
+  const f = front >= 0 && open < 0 ? posters[front] : null
 
   return (
-    <div ref={track} className={s.track} data-still={still ? "" : undefined}>
+    <div ref={track} className={s.track} data-still={still ? "" : undefined} data-open={open >= 0 ? "" : undefined}>
       <div className={s.stage}>
-        {!still && near && (
+        {!still && built && (
           <PosterRing
-            posters={posters.map((p) => ({ slug: p.slug, image: p.image, href: p.href }))}
+            active={near}
+            posters={posters.map((p) => ({ slug: p.slug, image: p.image }))}
             progress={progress}
+            opened={opened}
             onFront={setFront}
-            onOpen={onOpen}
+            onOpen={show}
+            onClose={close}
           />
         )}
         <div className={s.head}>{head}</div>
@@ -109,7 +152,7 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
             <>
               <p className="tag">{f.status ?? `${f.kind} · ${f.year}`}</p>
               <p className={s.capName}>{f.name}</p>
-              <p className={s.capKind}>{f.status ? f.kind : f.href ? "Open case study →" : ""}</p>
+              <p className={s.capKind}>Click a poster to open it</p>
             </>
           )}
         </div>
@@ -117,28 +160,26 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
           <ul>
             {items.map((it, i) => (
               <li key={it.slug}>
-                {it.href ? (
-                  <Link href={it.href} data-cursor data-on={f?.slug === it.slug ? "" : undefined}>
-                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                    {it.name}
-                  </Link>
-                ) : (
-                  <span data-on={f?.slug === it.slug ? "" : undefined}>
-                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                    {it.name}
-                    <em>{it.status}</em>
-                  </span>
-                )}
+                <button
+                  type="button"
+                  onClick={() => openSlug(it.slug)}
+                  data-cursor
+                  data-on={f?.slug === it.slug ? "" : undefined}
+                >
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                  {it.name}
+                </button>
               </li>
             ))}
           </ul>
         </nav>
+        {open >= 0 && <ProjectPanel item={posters[open]} onClose={close} />}
       </div>
       <ul className={s.grid}>
         {items.map((it) => (
           <li key={it.slug}>
-            {it.href ? (
-              <Link href={it.href} className={s.tile}>
+            {it.project ? (
+              <Link href={`/work/${it.slug}`} className={s.tile}>
                 <Image src={it.image} alt="" width={600} height={750} sizes="(max-width: 860px) 46vw, 22vw" />
                 <span>{it.name}</span>
               </Link>

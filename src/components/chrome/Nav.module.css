@@ -275,3 +275,8 @@
     display: none;
   }
 }
+/* an open project takes the screen; the dock steps aside */
+:global(html.work-open) .nav[data-docked] .cta {
+  opacity: 0;
+  pointer-events: none;
+}
