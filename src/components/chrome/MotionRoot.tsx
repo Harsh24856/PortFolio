@@ -2,18 +2,25 @@
 
 import { useEffect } from "react"
 import { startScroll } from "@/lib/scroll"
+import { startMotion } from "@/lib/motion"
 
 /* Headings carry [data-reveal]; each is revealed once, the first time it
    reaches the lower part of the frame. The hero is not observed here: the
    intro sequence reveals it. */
 export function MotionRoot() {
   useEffect(() => {
-    let stop: (() => void) | undefined
+    const stops: (() => void)[] = []
     let gone = false
-    startScroll().then((s) => (gone ? s() : (stop = s)))
+    const keep = (s: () => void) => (gone ? s() : stops.push(s))
+    startScroll()
+      .then(({ stop, lenis }) => {
+        keep(stop)
+        return startMotion(lenis)
+      })
+      .then(keep)
     return () => {
       gone = true
-      stop?.()
+      stops.forEach((s) => s())
     }
   }, [])
 

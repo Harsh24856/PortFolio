@@ -18,8 +18,8 @@ export function scrollToY(y: number) {
   else window.scrollTo({ top: y, behavior: "auto" })
 }
 
-export async function startScroll(): Promise<() => void> {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
+export async function startScroll(): Promise<{ stop: () => void; lenis: Lenis | null }> {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { stop: () => {}, lenis: null }
   const [{ default: LenisCtor }, { gsap }, { ScrollTrigger }] = await Promise.all([
     import("lenis"),
     import("gsap"),
@@ -44,10 +44,11 @@ export async function startScroll(): Promise<() => void> {
   mo.observe(root, { attributes: true, attributeFilter: ["class"] })
   sync()
 
-  return () => {
+  const stop = () => {
     mo.disconnect()
     gsap.ticker.remove(tick)
     l.destroy()
-    lenis = null
+    if (lenis === l) lenis = null
   }
+  return { stop, lenis: l }
 }
