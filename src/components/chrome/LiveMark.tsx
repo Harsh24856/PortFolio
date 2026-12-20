@@ -7,7 +7,6 @@ import { Mark } from "./Mark"
 const LiquidMark = dynamic(() => import("@/components/ui/LiquidMark"), { ssr: false })
 
 const still = () =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("motion-paused") ||
   document.documentElement.classList.contains("no-webgl")
 

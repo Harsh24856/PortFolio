@@ -31,5 +31,4 @@ export const canvas2d = (w: number, h: number) => {
   return c
 }
 
-export const REDUCE = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 export const nextFrame = () => new Promise<void>((r) => setTimeout(r, 16))

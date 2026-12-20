@@ -35,13 +35,3 @@
 .line:nth-child(5) .word:nth-child(3) {
   color: var(--signal);
 }
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    height: auto;
-  }
-  .stage {
-    position: relative;
-    height: auto;
-    padding-block: 120px;
-  }
-}

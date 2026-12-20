@@ -30,8 +30,7 @@ const COPIES = 3
    before the reader gets here, and only draws while the section is near.
    Opening a poster (in the ring or from the index) keeps you here: the
    poster flies to the front and the project opens beside it. Without WebGL
-   or with reduced motion the stage is a grid of posters linking to the case
-   studies. */
+   the stage is a grid of posters linking to the case studies. */
 export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
   const [built, setBuilt] = useState(false)
@@ -50,7 +49,7 @@ export function WorkStage({ items, head }: { items: WorkItem[]; head: ReactNode 
     const decide = () => {
       const root = document.documentElement
       setStill(
-        matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("no-webgl"),
+        root.classList.contains("no-webgl"),
       )
     }
     decide()

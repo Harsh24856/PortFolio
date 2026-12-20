@@ -11,10 +11,6 @@
 :global(html.scene-ready) .canvas {
   opacity: 1;
 }
-:global(html.scene-cut) .canvas {
-  opacity: 0;
-  transition: opacity 0.12s linear;
-}
 :global(html.no-webgl) .canvas {
   display: none;
 }

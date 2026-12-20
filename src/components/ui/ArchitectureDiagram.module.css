@@ -67,8 +67,3 @@
 :global(html.motion-paused) .packet {
   display: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .packet {
-    display: none;
-  }
-}

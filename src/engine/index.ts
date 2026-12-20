@@ -6,7 +6,7 @@ import { buildBackdrop, WORDS } from "./backdrop"
 import { KEYS, keyCenter, keyIndex } from "./board"
 import { Post } from "./post"
 import { applyCamera, CAM, makeRig, measure, narrowness, progressFor, station } from "./rig"
-import { REDUCE, clamp, damp, nextFrame, sat, smooth, vpH, vpW } from "./util"
+import { clamp, damp, nextFrame, sat, smooth, vpH, vpW } from "./util"
 
 /* The keyboard scene. Built in named steps so the preloader can narrate
    them, then driven by one requestAnimationFrame loop that maps the scroll
@@ -28,7 +28,6 @@ const STEPS = [
 const INTERACTIVE = "a, button, input, textarea, select, label, summary, [role=button], [data-cursor]"
 
 export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier }): Promise<() => void> {
-  const reduce = REDUCE()
   const qs = new URLSearchParams(location.search)
   const shot = qs.get("shot")
   let usePost = opts.tier === "high" && qs.get("post") !== "0"
@@ -50,7 +49,10 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   emit("scene:progress", { p: 0.02, step: STEPS[0] })
 
   /* ------------------------------------------------------------ renderer */
-  const DPR_CAP = lite ? 1.4 : 1.75
+  /* phones get a sharp frame and shadows: their screens are dense and
+     small, so a low pixel ratio shows as soft legends and jagged edges */
+  const coarse = matchMedia("(pointer: coarse)").matches
+  const DPR_CAP = coarse ? 2 : lite ? 1.4 : 1.75
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !usePost, alpha: false, powerPreference: "high-performance" })
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP))
   renderer.setSize(vpW(), vpH(), true)
@@ -60,7 +62,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     renderer.toneMappingExposure = 1.05
   }
   setDirect()
-  const shadows = !lite
+  const shadows = !lite || coarse
   if (shadows) {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
@@ -77,7 +79,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   key.position.set(-7, 14, 9)
   if (shadows) {
     key.castShadow = true
-    key.shadow.mapSize.set(2048, 2048)
+    key.shadow.mapSize.setScalar(lite ? 1024 : 2048)
     const c = key.shadow.camera
     c.left = -11
     c.right = 11
@@ -145,7 +147,6 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
   let ambient = 0
   let lastMove = 0
   let ptrDirty = false
-  const coarse = matchMedia("(pointer: coarse)").matches
   const ptr = new THREE.Vector2(0, 0)
   const ray = new THREE.Raycaster()
   const queue: { at: number; i: number; hold?: number }[] = []
@@ -180,8 +181,8 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     const avg = gov.acc / gov.n
     gov.acc = 0
     gov.n = 0
-    if (avg > 0.024 && gov.scale > 0.6) {
-      gov.scale = Math.max(0.6, gov.scale * (avg > 0.05 ? 0.66 : 0.86))
+    if (avg > 0.024 && gov.scale > 0.75) {
+      gov.scale = Math.max(0.75, gov.scale * (avg > 0.05 ? 0.66 : 0.86))
       resize()
     } else if (avg > 0.03 && post) {
       post.dispose()
@@ -264,15 +265,13 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
       KEYS.forEach((k, i) => {
         const c = keyCenter(k)
         const d = Math.hypot(c.x - src.x, (c.z - src.z) * 1.2)
-        queue.push({ at: now + (reduce ? 0 : d * 55), i, hold: 0.08 })
+        queue.push({ at: now + d * 55, i, hold: 0.08 })
       })
     }),
   ]
 
   /* ----------------------------------------------------------- the loop */
   let frames = 0
-  let cutTo = -1
-  let cutAt = 0
   function frame(now: number) {
     if (!running) return
     if (held && ready) {
@@ -285,35 +284,18 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     tPrev = now
     clock += dt
     govern(raw)
-    const still = reduce || paused
+    const still = paused
 
     rig.prog = progressFor(rig, scrollY)
-    if (reduce) {
-      /* no flight: the camera cuts between stations behind a short dip to
-         black, and never drifts with the pointer */
-      const to = Math.round(rig.prog)
-      if (to !== cutTo) {
-        cutTo = to
-        cutAt = now
-        document.documentElement.classList.add("scene-cut")
-      }
-      if (cutAt && now - cutAt > 140) {
-        rig.smooth = cutTo
-        cutAt = 0
-        requestAnimationFrame(() => document.documentElement.classList.remove("scene-cut"))
-      }
-      rig.mx = rig.my = 0
-    } else {
-      rig.smooth = damp(rig.smooth, rig.prog, 5.2, dt)
-      rig.mx = damp(rig.mx, coarse ? 0 : rig.tmx, 2.6, dt)
-      rig.my = damp(rig.my, coarse ? 0 : rig.tmy, 2.6, dt)
-    }
+    rig.smooth = damp(rig.smooth, rig.prog, 5.2, dt)
+    rig.mx = damp(rig.mx, coarse ? 0 : rig.tmx, 2.6, dt)
+    rig.my = damp(rig.my, coarse ? 0 : rig.tmy, 2.6, dt)
     let introT = 0
     if (intro0) {
       introT = (now - intro0) / 1000
-      rig.intro = reduce ? 1 : sat(introT / 2.8)
+      rig.intro = sat(introT / 2.8)
       rig.intro = rig.intro * rig.intro * (3 - 2 * rig.intro)
-      fade = reduce ? 1 : sat(introT / 0.7)
+      fade = sat(introT / 0.7)
       if (!typed.done && !still && shot === null && introT > 0) {
         typed.done = true
         typeWord("HARSH", now + 2300, 150)
@@ -324,7 +306,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     /* the cut: swept across the board as it arrives, then wherever the
        station puts it, leaning a little toward the pointer on the hero */
     const s = rig.smooth
-    const sweep = reduce || shot !== null ? 1 : smooth(0.35, 2.6, introT)
+    const sweep = shot !== null ? 1 : smooth(0.35, 2.6, introT)
     const hero = 1 - smooth(0.2, 0.8, s)
     const rest = station(s, (c) => c.scan) + (still ? 0 : rig.mx * 1.2 * hero)
     const scan = intro0 ? 10.5 + (rest - 10.5) * sweep : 10.5
@@ -377,7 +359,7 @@ export async function startEngine(canvas: HTMLCanvasElement, opts: { tier: Tier 
     BU.uPar.value.set(camera.position.x * 0.004, camera.position.y * 0.003)
     BU.uLight.value.set(rig.mx * 0.9, 0.4 + rig.my * 0.4)
     BU.uT.value = clock
-    BU.uReveal.value = intro0 ? (reduce || shot !== null ? 1.2 : Math.min(1.2, introT / 1.5)) : 0
+    BU.uReveal.value = intro0 ? (shot !== null ? 1.2 : Math.min(1.2, introT / 1.5)) : 0
 
     if (post) {
       renderer.setRenderTarget(post.scene)

@@ -9,7 +9,7 @@ const ParticleForm = dynamic(() => import("./ParticleForm"), { ssr: false })
 /* Hosts the point cloud in the footer: a key that bends where the pointer
    is. The pointer is read over the whole box, so the name laid over the
    cloud's foot does not get in the way. Mounted only while the footer is
-   on screen, and not at all without WebGL or with reduced motion. */
+   on screen, and not at all without WebGL. */
 export function FooterForm() {
   const box = useRef<HTMLDivElement>(null)
   const aim = useRef<Aim>({ x: 0, y: 0, in: false })
@@ -37,7 +37,7 @@ export function FooterForm() {
     const el = box.current
     const foot = el?.closest("footer")
     const root = document.documentElement
-    if (!el || !foot || matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("no-webgl"))
+    if (!el || !foot || root.classList.contains("no-webgl"))
       return
     const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "20% 0px" })
     io.observe(el)

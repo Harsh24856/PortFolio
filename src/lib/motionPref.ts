@@ -4,8 +4,7 @@ import { useSyncExternalStore } from "react"
 import { emit } from "./bus"
 
 /* The reader's choice to pause the scene's ambient motion, shared by every
-   toggle on the page and remembered on this device. Reduced-motion users
-   start paused. */
+   toggle on the page and remembered on this device. */
 
 const KEY = "scene:paused"
 const listeners = new Set<() => void>()
@@ -13,7 +12,7 @@ let paused: boolean | null = null
 
 function read(): boolean {
   if (paused !== null) return paused
-  let v = matchMedia("(prefers-reduced-motion: reduce)").matches
+  let v = false
   try {
     const s = localStorage.getItem(KEY)
     if (s !== null) v = s === "1"

@@ -1,5 +1,4 @@
 
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 function revealHero() {
   document.querySelectorAll("#hero [data-reveal]").forEach((el) => el.classList.add("is-in"))
@@ -22,7 +21,7 @@ function release(pre: HTMLElement | null) {
    the headline rises a beat later. */
 export async function runIntro(pre: HTMLElement | null, handover: () => void) {
   const instant = played || new URLSearchParams(location.search).has("shot")
-  if (!pre || reduced() || instant) {
+  if (!pre || instant) {
     handover()
     revealHero()
     release(pre)

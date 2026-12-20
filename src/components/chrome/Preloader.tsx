@@ -45,7 +45,7 @@ export function Preloader() {
       setLog((l) => (l[l.length - 1] === step ? l : [...l.slice(-4), step]))
     })
     const wantGate = () =>
-      !introPlayed() && !matchMedia("(prefers-reduced-motion: reduce)").matches && !shot
+      !introPlayed() && !shot
     /* ready, failed or simply slow: whichever comes first opens the way in */
     const open = () => {
       if (done.current || gating.current) return
