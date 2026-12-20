@@ -15,7 +15,9 @@ export function pickTier(): Tier {
 
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
   if (nav.connection?.saveData) return "low"
-  if ((nav.deviceMemory ?? 8) <= 2 || (nav.hardwareConcurrency ?? 8) <= 2) return "low"
+  /* no core count here: iOS Safari always reports 2 cores, which would put
+     every iPhone on the poster */
+  if ((nav.deviceMemory ?? 8) <= 2) return "low"
   if (matchMedia("(pointer: coarse)").matches || innerWidth < 860) return "mid"
   return "high"
 }

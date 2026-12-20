@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core"
 import { mkdir } from "node:fs/promises"
 
-const all = ["uav-engine", "bassh", "docspace", "matricare", "verdict", "saathi", "skyline", "echo"]
+const all = ["uav-engine", "dsa-daily", "bassh", "docspace", "matricare", "verdict", "saathi", "skyline", "echo"]
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all
 const base = process.env.BASE ?? "http://localhost:4000"
 
