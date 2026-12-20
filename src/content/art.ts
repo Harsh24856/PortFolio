@@ -14,6 +14,7 @@ export type Art = {
 
 export const art: Record<string, Art> = {
   "uav-engine": { preset: "universe", colors: ["#05070d", "#3b66ff", "#9cc0ff"] },
+  "dsa-daily": { preset: "pensive", colors: ["#05070d", "#2f5bff", "#a8f0ff"], tweak: { rotationZ: 60 } },
   bassh: { preset: "halo", colors: ["#0a0e18", "#2a3fd0", "#c4b0ff"] },
   docspace: { preset: "nightyNight", colors: ["#0a0e18", "#2f5bff", "#e4ecff"] },
   matricare: { preset: "halo", colors: ["#1d2a6b", "#7aa7ff", "#ffc9da"], tweak: { rotationZ: -40 } },

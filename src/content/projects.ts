@@ -96,6 +96,69 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "dsa-daily",
+    name: "DSA Daily",
+    year: "2026",
+    kind: "Learning platform",
+    summary:
+      "A placement practice platform: a daily plan of 624 problems, 118 patterns with step-by-step algorithm visualisers, and a Gen AI course with graded code labs.",
+    image: "/art/dsa-daily.jpg",
+    imageAlt: "Poster for DSA Daily: the letter D in liquid chrome over a blue shader gradient.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Remotion", "Python", "Modal", "Playwright"],
+    links: [
+      { label: "Live site", href: "https://dsa-visualizer-ashy-omega.vercel.app" },
+      { label: "Source on GitHub", href: "https://github.com/Harsh24856/DSA" },
+    ],
+    problem:
+      "Placement prep is spread across problem lists, pattern cheatsheets and videos, with nothing that says what to solve today or shows why an algorithm works. DSA Daily puts the plan, the theory and the practice in one place.",
+    built: [
+      "A daily schedule of 624 problems (LeetCode, SQL and Codeforces) with ticks, revisits, analytics and Google sign-in that syncs progress through Supabase.",
+      "14 topics and 118 patterns, each with theory, templates and complexity, and visualisers that replay real algorithm steps frame by frame for 768 LeetCode questions.",
+      "A 50-module Gen AI course from neural nets to agents, with Remotion walk-throughs and NumPy and PyTorch labs graded in isolated sandboxes.",
+    ],
+    decisions: [
+      {
+        title: "Frames from real runs",
+        body: "The visualisers do not animate a script. Simulators run the actual algorithm and record each step as a frame, so what you watch is what the code does.",
+      },
+      {
+        title: "Learner code never runs on the site",
+        body: "Lab submissions go to a Python grader on Modal that runs each program in a fresh sandbox with no network, one CPU and a time limit.",
+      },
+      {
+        title: "Every number is checked",
+        body: "Counts on the landing page and numbers in the walk-throughs come from code, and check scripts fail the build if the content stops matching them.",
+      },
+    ],
+    outcome: "Live on the web and open to anyone with a Google account, each with their own synced progress.",
+    sheet: [
+      { k: "Type", v: "Learning platform" },
+      { k: "Front end", v: "Next.js, TypeScript" },
+      { k: "Accounts", v: "Supabase, Google sign-in" },
+      { k: "Visuals", v: "Algorithm simulators, Remotion" },
+      { k: "Grading", v: "Python on Modal sandboxes" },
+    ],
+    arch: {
+      cols: 3,
+      rows: 3,
+      nodes: [
+        { id: "web", label: "Web app", sub: "Next.js", kind: "client", at: [0, 1] },
+        { id: "sim", label: "Visualisers", sub: "Algorithm simulators", kind: "service", at: [1, 0] },
+        { id: "api", label: "Grade route", sub: "Next.js API", kind: "service", at: [1, 1] },
+        { id: "db", label: "Progress sync", sub: "Supabase", kind: "data", at: [1, 2] },
+        { id: "grader", label: "Lab grader", sub: "Python, Modal", kind: "external", at: [2, 1] },
+        { id: "auth", label: "Google sign-in", sub: "Supabase", kind: "external", at: [2, 2] },
+      ],
+      edges: [
+        { from: "web", to: "sim" },
+        { from: "web", to: "api" },
+        { from: "web", to: "db", label: "RPC" },
+        { from: "api", to: "grader" },
+        { from: "db", to: "auth" },
+      ],
+    },
+  },
+  {
     slug: "bassh",
     name: "Bassh",
     year: "2025",
