@@ -357,7 +357,7 @@ html.work-open {
 
 /* ============================================================ reveals
    Only headings get the line-mask reveal; their copy appears with them.
-   Without JS, or with reduced motion, everything is simply visible. */
+   Without JS, everything is simply visible. */
 .mask-line {
   display: block;
   overflow: hidden;
@@ -381,22 +381,6 @@ html.work-open {
 .js-motion [data-reveal].is-in [data-reveal-fade] {
   transform: none;
   opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .js-motion [data-reveal] .mask-line > span,
-  .js-motion [data-reveal] [data-reveal-fade] {
-    transform: none;
-    opacity: 1;
-  }
 }
 
 /* ============================================================ chapters

@@ -8,12 +8,9 @@ import type Lenis from "lenis"
    - [data-marquee] bands run sideways, faster and backwards with the scroll;
    - [data-chars] text rises letter by letter as it comes into view;
    - buttons pull toward a fine pointer resting on them.
-   Both are off for reduced motion and for the reader's motion pause. */
+   The ambient ones stop for the reader's motion pause. */
 export async function startMotion(lenis: Lenis | null): Promise<() => void> {
-  const off = () =>
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.classList.contains("motion-paused")
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
+  const off = () => document.documentElement.classList.contains("motion-paused")
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
   gsap.registerPlugin(ScrollTrigger)
   const cleanups: (() => void)[] = []

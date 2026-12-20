@@ -15,7 +15,7 @@ export function SignalNet() {
   useEffect(() => {
     const box = el.current
     const root = document.documentElement
-    if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("no-webgl")) return
+    if (!box || root.classList.contains("no-webgl")) return
     let net: Net | null = null
     let gone = false
     let flare = 0

@@ -13,7 +13,7 @@ export function Phrase() {
 
   useEffect(() => {
     const el = track.current
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el) return
     let kill: (() => void) | undefined
     let gone = false
     ;(async () => {

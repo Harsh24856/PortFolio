@@ -109,7 +109,7 @@
   color: var(--white);
 }
 
-/* the stand-in: posters as a grid, for no WebGL and reduced motion */
+/* the stand-in: posters as a grid, for no WebGL */
 .grid {
   display: none;
 }

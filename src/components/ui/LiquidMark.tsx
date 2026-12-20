@@ -5,7 +5,7 @@ import { LiquidMetal } from "@paper-design/shaders-react"
 /* The mark in liquid chrome: Paper's LiquidMetal shader filling the keycap
    silhouette (public/mark-solid.svg), tinted with the signal blue. It is
    always laid over the flat SVG mark, so the SVG shows while the image
-   loads and wherever this is not mounted (reduced motion, no WebGL). */
+   loads and wherever this is not mounted (no WebGL). */
 export default function LiquidMark({ size, speed = 0.6 }: { size: number; speed?: number }) {
   return (
     <LiquidMetal

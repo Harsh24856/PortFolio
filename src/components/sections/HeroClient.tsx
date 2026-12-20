@@ -28,7 +28,6 @@ export function LocalTime() {
    so a half-finished reveal can never be recorded as the resting state. */
 export function HeroExit() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let ctx: { revert(): void } | null = null
     let dead = false
     const build = async () => {

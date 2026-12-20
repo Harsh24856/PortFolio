@@ -5,8 +5,7 @@ import type Lenis from "lenis"
 /* One smooth scroll for the page: Lenis, stepped by the GSAP ticker so
    ScrollTrigger, the engine and every scroll listener see the same frame.
    The page still scrolls natively (Lenis moves window.scrollY), so anything
-   reading getBoundingClientRect or listening to "scroll" keeps working.
-   Reduced motion gets native scroll and no Lenis at all. */
+   reading getBoundingClientRect or listening to "scroll" keeps working. */
 
 let lenis: Lenis | null = null
 
@@ -19,7 +18,6 @@ export function scrollToY(y: number) {
 }
 
 export async function startScroll(): Promise<{ stop: () => void; lenis: Lenis | null }> {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { stop: () => {}, lenis: null }
   const [{ default: LenisCtor }, { gsap }, { ScrollTrigger }] = await Promise.all([
     import("lenis"),
     import("gsap"),

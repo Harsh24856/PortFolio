@@ -6,13 +6,13 @@ const SIZE = 200
 
 /* A liquid-glass lens that follows the pointer over the case-study poster.
    The glass clones the figure it refracts, so it is created on entry and
-   destroyed on exit. Fine pointers only, and never with reduced motion. */
+   destroyed on exit. Fine pointers only. */
 export function PlateLens({ className, children }: { className: string; children: ReactNode }) {
   const fig = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const el = fig.current
-    if (!el || !matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el || !matchMedia("(pointer: fine)").matches) return
     type Glass = import("liquid-glass-js").LiquidGlass
     let glass: Glass | null = null
     let gone = false
